@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="carevia-gradient" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d2638d"/>
+      <stop offset="1" stop-color="#a84770"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="20" fill="url(#carevia-gradient)"/>
+  <text x="32" y="49" text-anchor="middle" fill="#fff" font-family="Snell Roundhand, Segoe Script, Brush Script MT, cursive" font-size="43" font-style="italic" font-weight="600">C</text>
+</svg>
