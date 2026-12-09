@@ -127,12 +127,19 @@ $nursePhotos = [
                                 class="button button-soft button-sm"
                                 type="button"
                                 data-detail-open
+                                data-detail-kind="service"
                                 data-detail-title="<?= e($service->getNama()) ?>"
                                 data-detail-description="<?= e($service->getDeskripsi()) ?>"
                                 data-detail-price="<?= e(money($service->getTarif())) ?>"
-                                data-detail-type="Layanan homecare"
+                                data-detail-type="<?= e(ucwords(str_replace('_', ' ', $service->getJenis()))) ?>"
                                 data-detail-image="assets/img/team/<?= e($photo) ?>"
                                 data-detail-service="<?= $service->getId() ?>"
+                                data-detail-unit="<?= e($service->getSatuan()) ?>"
+                                data-detail-minimum="<?= $service->getMinimalUnit() ?>"
+                                data-detail-duration="<?= $service->getDurasiMenit() ?>"
+                                data-detail-extra="<?= e($service->getTambahan() > 0 ? money($service->getTambahan()) : 'Tidak ada') ?>"
+                                data-detail-discount-minimum="<?= $service->getMinimumDiskon() ?>"
+                                data-detail-discount-percent="<?= e((string) $service->getPersenDiskon()) ?>"
                             >Lihat detail</button>
                             <button class="button button-primary button-sm" type="button" data-booking-open data-service-id="<?= $service->getId() ?>">Pesan</button>
                         </div>
@@ -251,9 +258,11 @@ $nursePhotos = [
                         array_filter(explode(',', (string) ($nurse['layanan_ids'] ?? '')))
                     );
                     $recommendedServiceId = 0;
+                    $recommendedServiceName = 'Admin Carevia akan membantu memilih layanan yang sesuai';
                     foreach ($servicesList as $serviceOption) {
                         if (in_array($serviceOption->getId(), $nurseServiceIds, true)) {
                             $recommendedServiceId = $serviceOption->getId();
+                            $recommendedServiceName = $serviceOption->getNama();
                             break;
                         }
                     }
@@ -275,13 +284,18 @@ $nursePhotos = [
                                 type="button"
                                 class="nurse-card-action"
                                 data-detail-open
+                                data-detail-kind="nurse"
                                 data-detail-title="<?= e($nurse['nama']) ?>"
-                                data-detail-description="<?= e($nurse['keahlian'] ?: 'Tenaga kesehatan Carevia') ?> · <?= (int) $nurse['pengalaman_tahun'] ?> tahun pengalaman. STR tercatat pada data Carevia."
-                                data-detail-price="Profil tenaga kesehatan"
-                                data-detail-type="Perawat Carevia"
+                                data-detail-description="<?= e($nurse['keahlian'] ?: 'Tenaga kesehatan Carevia') ?> · <?= (int) $nurse['pengalaman_tahun'] ?> tahun pengalaman. <?= trim((string) $nurse['no_str']) !== '' ? 'Nomor STR tercatat pada profil Carevia.' : 'Nomor STR belum dicantumkan pada profil.' ?>"
+                                data-detail-type="Profil tenaga kesehatan"
                                 data-detail-image="assets/img/team/<?= e($photo) ?>"
                                 data-detail-service="<?= $recommendedServiceId ?>"
+                                data-detail-service-title="<?= e($recommendedServiceName) ?>"
                                 data-detail-nurse="<?= (int) $nurse['id_perawat'] ?>"
+                                data-detail-skills="<?= e((string) ($nurse['keahlian'] ?: '')) ?>"
+                                data-detail-experience="<?= (int) $nurse['pengalaman_tahun'] ?>"
+                                data-detail-status="<?= $nurse['status_aktif'] ? 'Aktif di Carevia' : 'Tidak aktif' ?>"
+                                data-detail-str="<?= trim((string) $nurse['no_str']) !== '' ? 'Nomor STR tercatat' : 'Nomor STR belum tersedia' ?>"
                             >Detail profil <?= svgIcon('arrow-up-right') ?></button>
                             <button
                                 type="button"
@@ -432,15 +446,76 @@ $nursePhotos = [
     </form>
 </dialog>
 
-<dialog class="care-modal" id="detail-modal" aria-labelledby="detail-modal-title">
+<dialog class="care-modal detail-care-modal" id="detail-modal" aria-labelledby="detail-modal-title">
     <div class="modal-heading">
         <div><span class="eyebrow" data-detail-type-label>INFORMASI CAREVIA</span><h2 id="detail-modal-title" data-detail-title>Detail layanan</h2></div>
         <button type="button" class="modal-close" data-modal-close aria-label="Tutup"><?= svgIcon('x') ?></button>
     </div>
-    <img class="detail-modal-image" data-detail-image src="assets/img/team/healthcare-05.jpg" alt="Foto ilustrasi tenaga kesehatan">
-    <p class="modal-lead" data-detail-description></p>
-    <div class="detail-modal-price" data-detail-price></div>
-    <button type="button" class="button button-primary button-full" data-detail-book>Pesan layanan ini <?= svgIcon('arrow-right') ?></button>
+    <img class="detail-modal-image" data-detail-image src="assets/img/team/healthcare-05.jpg" alt="Foto tenaga kesehatan Carevia">
+    <p class="modal-lead detail-modal-description" data-detail-description></p>
+
+    <section class="detail-service-panel" data-detail-service-panel aria-label="Informasi layanan">
+        <div class="detail-price-card">
+            <div><span class="detail-overline">TARIF DASAR</span><strong class="detail-main-price" data-detail-price>—</strong><span class="detail-unit-label" data-detail-unit-label></span></div>
+            <div class="detail-extra-price"><span>Biaya tambahan opsional</span><strong data-detail-extra>—</strong><small>Dikenakan bila opsi terkait tersedia dan dipilih.</small></div>
+        </div>
+        <p class="detail-pricing-note"><?= svgIcon('circle-help') ?><span>Tarif dasar menjadi acuan awal. Total akhir mengikuti jumlah unit, batas minimum, ketentuan diskon, dan opsi tambahan pada formulir pemesanan.</span></p>
+        <div class="detail-facts-grid">
+            <article class="detail-fact"><span><?= svgIcon('clock') ?></span><div><small>Durasi estimasi</small><strong data-detail-duration>—</strong></div></article>
+            <article class="detail-fact"><span><?= svgIcon('calendar') ?></span><div><small>Pemesanan minimum</small><strong data-detail-minimum>—</strong></div></article>
+            <article class="detail-fact"><span><?= svgIcon('briefcase-medical') ?></span><div><small>Satuan layanan</small><strong data-detail-unit>—</strong></div></article>
+            <article class="detail-fact"><span><?= svgIcon('sparkles') ?></span><div><small>Ketentuan paket</small><strong data-detail-discount>—</strong></div></article>
+        </div>
+        <div class="detail-booking-rules">
+            <h3>Ketentuan kunjungan</h3>
+            <div class="detail-rule-grid">
+                <article><span><?= svgIcon('clock') ?></span><div><strong>Jam layanan</strong><small>Jadwal dapat dipilih pukul 07.00–19.00.</small></div></article>
+                <article><span><?= svgIcon('calendar') ?></span><div><strong>Waktu pemesanan</strong><small>Jadwal kunjungan minimal 2 jam dari waktu pemesanan.</small></div></article>
+                <article><span><?= svgIcon('clipboard-check') ?></span><div><strong>Batas unit</strong><small>Jumlah unit per pesanan maksimal 12 dan harus memenuhi batas minimum layanan.</small></div></article>
+            </div>
+        </div>
+        <div class="detail-preparation">
+            <h3>Siapkan sebelum membuat pesanan</h3>
+            <ul>
+                <li>Alamat lengkap pasien dan patokan lokasi.</li>
+                <li>Tanggal serta jam kunjungan yang sesuai.</li>
+                <li>Keluhan atau kebutuhan yang perlu diketahui tenaga kesehatan.</li>
+            </ul>
+        </div>
+        <div class="detail-process">
+            <h3>Alur pemesanan</h3>
+            <ol>
+                <li><span>01</span><div><strong>Pilih waktu kunjungan</strong><small>Tentukan tanggal dan jam yang Anda inginkan.</small></div></li>
+                <li><span>02</span><div><strong>Lengkapi kebutuhan pasien</strong><small>Masukkan alamat dan catatan perawatan agar tim kami memahami kebutuhan Anda.</small></div></li>
+                <li><span>03</span><div><strong>Pesanan ditinjau Carevia</strong><small>Admin akan meninjau permintaan dan mengatur tenaga kesehatan sesuai ketersediaan.</small></div></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="detail-nurse-panel" data-detail-nurse-panel aria-label="Profil tenaga kesehatan" hidden>
+        <div class="detail-profile-intro">
+            <span class="detail-profile-symbol"><?= svgIcon('user-round') ?></span>
+            <div><strong>Profil tenaga kesehatan Carevia</strong><p>Informasi di bawah mengikuti data profil yang tersedia dan dapat ditinjau kembali oleh admin saat penugasan.</p></div>
+        </div>
+        <div class="detail-facts-grid detail-nurse-facts">
+            <article class="detail-fact"><span><?= svgIcon('briefcase-medical') ?></span><div><small>Pengalaman</small><strong data-detail-experience>—</strong></div></article>
+            <article class="detail-fact"><span><?= svgIcon('check-circle') ?></span><div><small>Status profil</small><strong data-detail-status>—</strong></div></article>
+            <article class="detail-fact"><span><?= svgIcon('shield-check') ?></span><div><small>Registrasi tenaga kesehatan</small><strong data-detail-str>—</strong></div></article>
+        </div>
+        <div class="detail-skills-section">
+            <div class="detail-skills-heading"><h3>Keahlian dan layanan</h3><span data-detail-skill-count>0 bidang</span></div>
+            <p>Daftar bidang layanan yang tercatat pada profil tenaga kesehatan ini.</p>
+            <div class="detail-chip-list" data-detail-skills></div>
+        </div>
+        <div class="detail-related-service"><span><?= svgIcon('heart-pulse') ?></span><div><small>Salah satu layanan yang tercatat sesuai keahlian</small><strong data-detail-service-title>Admin Carevia akan membantu memilih layanan yang sesuai</strong></div></div>
+        <p class="detail-registration-note"><?= svgIcon('shield-check') ?><span>Keterangan “nomor STR tercatat” menunjukkan data nomor tersedia di profil. Status registrasi tetap mengikuti pemeriksaan administrasi Carevia.</span></p>
+        <div class="detail-process detail-nurse-note">
+            <h3>Sebelum memilih perawat</h3>
+            <p>Anda dapat menyertakan preferensi perawat saat memesan. Preferensi ini akan ditinjau admin berdasarkan kecocokan keahlian, jadwal kunjungan, dan ketersediaan. Penugasan baru dipastikan setelah pesanan dikonfirmasi.</p>
+        </div>
+    </section>
+
+    <button type="button" class="button button-primary button-full detail-book-button" data-detail-book><span data-detail-book-label>Pesan layanan ini</span><?= svgIcon('arrow-right') ?></button>
 </dialog>
 
 <dialog class="care-modal auth-modal" id="auth-modal" aria-labelledby="auth-modal-title">

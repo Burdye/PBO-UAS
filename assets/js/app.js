@@ -156,16 +156,76 @@
             if (!modal) return;
             detailServiceId = button.dataset.detailService || '';
             detailNurseId = button.dataset.detailNurse || '';
+            const isNurse = button.dataset.detailKind === 'nurse';
+            modal.dataset.detailKind = isNurse ? 'nurse' : 'service';
             modal.querySelector('[data-detail-title]').textContent = button.dataset.detailTitle || 'Detail Carevia';
             modal.querySelector('[data-detail-type-label]').textContent = button.dataset.detailType || 'INFORMASI CAREVIA';
             modal.querySelector('[data-detail-description]').textContent = button.dataset.detailDescription || '';
-            modal.querySelector('[data-detail-price]').textContent = button.dataset.detailPrice || '';
+            const servicePanel = modal.querySelector('[data-detail-service-panel]');
+            const nursePanel = modal.querySelector('[data-detail-nurse-panel]');
+            servicePanel.hidden = isNurse;
+            nursePanel.hidden = !isNurse;
+
+            if (isNurse) {
+                const experience = Number(button.dataset.detailExperience || 0);
+                modal.querySelector('[data-detail-experience]').textContent = experience > 0
+                    ? `${experience} tahun`
+                    : 'Belum dicantumkan';
+                modal.querySelector('[data-detail-status]').textContent = button.dataset.detailStatus || 'Status belum tersedia';
+                modal.querySelector('[data-detail-str]').textContent = button.dataset.detailStr || 'Belum tersedia';
+
+                const skills = (button.dataset.detailSkills || '')
+                    .split(',')
+                    .map(skill => skill.trim())
+                    .filter(Boolean);
+                const skillList = modal.querySelector('[data-detail-skills]');
+                modal.querySelector('[data-detail-skill-count]').textContent = `${skills.length} bidang`;
+                modal.querySelector('[data-detail-service-title]').textContent = button.dataset.detailServiceTitle
+                    || 'Admin Carevia akan membantu memilih layanan yang sesuai';
+                skillList.replaceChildren();
+
+                if (skills.length === 0) {
+                    const emptySkill = document.createElement('span');
+                    emptySkill.className = 'detail-skill-chip detail-skill-empty';
+                    emptySkill.textContent = 'Keahlian belum dicantumkan';
+                    skillList.append(emptySkill);
+                } else {
+                    skills.forEach(skill => {
+                        const chip = document.createElement('span');
+                        chip.className = 'detail-skill-chip';
+                        chip.textContent = skill;
+                        skillList.append(chip);
+                    });
+                }
+            } else {
+                const unit = button.dataset.detailUnit || 'kunjungan';
+                const durationMinutes = Number(button.dataset.detailDuration || 0);
+                const duration = durationMinutes >= 60 && durationMinutes % 60 === 0
+                    ? `${durationMinutes / 60} jam`
+                    : `${durationMinutes} menit`;
+                const minimum = Number(button.dataset.detailMinimum || 1);
+                const discountMinimum = Number(button.dataset.detailDiscountMinimum || 0);
+                const discountPercent = Number(button.dataset.detailDiscountPercent || 0);
+
+                modal.querySelector('[data-detail-price]').textContent = button.dataset.detailPrice || 'Hubungi Carevia';
+                modal.querySelector('[data-detail-unit-label]').textContent = `per ${unit}`;
+                modal.querySelector('[data-detail-extra]').textContent = button.dataset.detailExtra || 'Tidak ada';
+                modal.querySelector('[data-detail-duration]').textContent = durationMinutes > 0 ? duration : 'Dikonfirmasi saat pemesanan';
+                modal.querySelector('[data-detail-minimum]').textContent = `${minimum} ${unit}`;
+                modal.querySelector('[data-detail-unit]').textContent = unit.charAt(0).toUpperCase() + unit.slice(1);
+                modal.querySelector('[data-detail-discount]').textContent = discountMinimum > 0 && discountPercent > 0
+                    ? `Diskon ${discountPercent}% mulai ${discountMinimum} ${unit}`
+                    : 'Tarif reguler';
+            }
+
             const image = modal.querySelector('[data-detail-image]');
             image.src = button.dataset.detailImage || 'assets/img/team/healthcare-05.jpg';
-            image.alt = `Foto ilustrasi ${button.dataset.detailTitle || 'tenaga kesehatan Carevia'}`;
-            modal.querySelector('[data-detail-book]').textContent = detailNurseId
-                ? 'Pilih perawat ini →'
-                : 'Pesan layanan ini →';
+            image.alt = isNurse
+                ? `Foto tenaga kesehatan ${button.dataset.detailTitle || 'Carevia'}`
+                : `Ilustrasi layanan ${button.dataset.detailTitle || 'Carevia'}`;
+            modal.querySelector('[data-detail-book-label]').textContent = isNurse
+                ? 'Pilih perawat ini'
+                : 'Pesan layanan ini';
             openDialog(modal);
         });
     });

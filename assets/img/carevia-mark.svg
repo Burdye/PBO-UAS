@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="careviaMarkGradient" x1="7" y1="6" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B99ADE"/>
+      <stop offset=".52" stop-color="#8D66B7"/>
+      <stop offset="1" stop-color="#5A378B"/>
+    </linearGradient>
+    <linearGradient id="careviaFoldGradient" x1="25" y1="25" x2="39" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7C3EC"/>
+      <stop offset="1" stop-color="#9B78BE"/>
+    </linearGradient>
+  </defs>
+  <path d="M25 4h14v16c0 2.76 2.24 5 5 5h16v14H44c-2.76 0-5 2.24-5 5v16H25V44c0-2.76-2.24-5-5-5H4V25h16c2.76 0 5-2.24 5-5V4Z" fill="url(#careviaMarkGradient)"/>
+  <path d="M25 25h14v14c-7.73 0-14-6.27-14-14Z" fill="url(#careviaFoldGradient)"/>
+</svg>

@@ -6413,6 +6413,92 @@ strong {
     }
 }
 
+/* Geometric Carevia wordmark lockup */
+.brand {
+    gap: 9px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px rgba(90, 55, 139, .18));
+}
+
+.brand-wordmark {
+    background: none;
+    color: #68448f;
+    font-family: 'Snell Roundhand', 'Segoe Script', 'Brush Script MT', 'Apple Chancery', cursive;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1;
+    -webkit-text-fill-color: currentColor;
+}
+
+.brand-wordmark::after {
+    display: none;
+}
+
+.brand-copy small {
+    margin-top: 4px;
+    color: #687180;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .035em;
+}
+
+.guest-nav .brand-wordmark {
+    font-size: 31px;
+}
+
+.sidebar .brand-mark {
+    width: 42px;
+    height: 42px;
+}
+
+.sidebar .brand-wordmark {
+    font-size: 26px;
+}
+
+@media (max-width: 760px) {
+    .guest-nav .brand-mark {
+        width: 42px;
+        height: 42px;
+    }
+
+    .guest-nav .brand-wordmark {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 520px) {
+    .guest-nav .brand-mark {
+        width: 38px;
+        height: 38px;
+    }
+
+    .guest-nav .brand-wordmark {
+        font-size: 26px;
+    }
+
+    .guest-nav .brand-copy small {
+        font-size: 7px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -6429,30 +6515,37 @@ strong {
 }
 
 .brand {
-    gap: 11px;
+    gap: 9px;
 }
 
 .brand-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 15px;
-    color: #fff;
-    background: linear-gradient(145deg, #a17acb 0%, #5a378b 100%);
-    box-shadow: 0 8px 18px rgba(90, 55, 139, .22);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
-.brand-mark svg {
-    width: 25px;
-    height: 25px;
+.brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px rgba(90, 55, 139, .18));
 }
 
 .brand-wordmark {
     background: none;
-    color: #6d409a;
-    font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -.055em;
+    color: #68448f;
+    font-family: 'Snell Roundhand', 'Segoe Script', 'Brush Script MT', 'Apple Chancery', cursive;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1;
     -webkit-text-fill-color: currentColor;
 }
 
@@ -6461,13 +6554,50 @@ strong {
 }
 
 .brand-copy small {
+    margin-top: 4px;
     color: #687180;
-    font-size: 10px;
-    letter-spacing: .01em;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .035em;
 }
 
 .guest-nav .brand-wordmark {
-    font-size: 22px;
+    font-size: 31px;
+}
+
+.sidebar .brand-mark {
+    width: 42px;
+    height: 42px;
+}
+
+.sidebar .brand-wordmark {
+    font-size: 26px;
+}
+
+@media (max-width: 760px) {
+    .guest-nav .brand-mark {
+        width: 42px;
+        height: 42px;
+    }
+
+    .guest-nav .brand-wordmark {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 520px) {
+    .guest-nav .brand-mark {
+        width: 38px;
+        height: 38px;
+    }
+
+    .guest-nav .brand-wordmark {
+        font-size: 26px;
+    }
+
+    .guest-nav .brand-copy small {
+        font-size: 7px;
+    }
 }
 
 .sidebar .brand-mark {
@@ -6785,5 +6915,479 @@ strong {
         margin-top: 8px;
         padding-inline: 14px;
         border-radius: 19px;
+    }
+}
+
+/* Richer information layout for service and care team details */
+.detail-care-modal {
+    width: min(92vw, 780px);
+    max-width: 780px;
+    padding: 32px;
+}
+
+.detail-care-modal .detail-modal-image {
+    height: clamp(230px, 34vw, 320px);
+    margin: 20px 0 17px;
+    object-position: center 14%;
+}
+
+.detail-modal-description {
+    margin: 0 0 20px;
+    font-size: 14px;
+}
+
+.detail-price-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 24px;
+    border: 1px solid #e6d9f1;
+    border-radius: 20px;
+    background: linear-gradient(125deg, #f4eefb 0%, #fff9f6 100%);
+}
+
+.detail-price-card > div:first-child {
+    display: grid;
+    gap: 5px;
+}
+
+.detail-overline,
+.detail-extra-price > span {
+    color: #776c82;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.detail-main-price {
+    color: #5f358e;
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.1;
+}
+
+.detail-unit-label {
+    color: #665e70;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.detail-extra-price {
+    display: grid;
+    gap: 5px;
+    min-width: 180px;
+    padding: 13px 16px;
+    border: 1px solid #e7dfec;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .8);
+}
+
+.detail-extra-price > span {
+    letter-spacing: .04em;
+    text-transform: none;
+}
+
+.detail-extra-price strong {
+    color: #30263a;
+    font-size: 15px;
+}
+
+.detail-extra-price small {
+    color: #777080;
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.detail-pricing-note,
+.detail-registration-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 12px 0 20px;
+    color: #665c72;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.detail-pricing-note .icon-svg,
+.detail-registration-note .icon-svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    margin-top: 1px;
+    color: #8051a9;
+}
+
+.detail-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.detail-fact {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 87px;
+    padding: 13px 12px;
+    border: 1px solid #ece6f0;
+    border-radius: 15px;
+    background: #fff;
+}
+
+.detail-fact > span,
+.detail-rule-grid article > span {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    flex: 0 0 auto;
+    border-radius: 10px;
+    color: #754a9b;
+    background: #f2ebf8;
+}
+
+.detail-fact .icon-svg,
+.detail-rule-grid .icon-svg {
+    width: 16px;
+    height: 16px;
+}
+
+.detail-fact > div {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.detail-fact small,
+.detail-related-service small {
+    color: #797181;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.detail-fact strong {
+    color: #2d2733;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.detail-booking-rules,
+.detail-preparation,
+.detail-process,
+.detail-skills-section {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ece6f0;
+    border-radius: 18px;
+    background: #fcfbfd;
+}
+
+.detail-booking-rules h3,
+.detail-preparation h3,
+.detail-process h3,
+.detail-skills-section h3 {
+    margin: 0;
+    color: #302639;
+    font-size: 14px;
+}
+
+.detail-rule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.detail-rule-grid article {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.detail-rule-grid article > div {
+    display: grid;
+    gap: 4px;
+}
+
+.detail-rule-grid strong {
+    color: #3d3447;
+    font-size: 11px;
+}
+
+.detail-rule-grid small,
+.detail-process li small,
+.detail-skills-section > p,
+.detail-profile-intro p,
+.detail-nurse-note p {
+    color: #746c7c;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.detail-preparation ul {
+    display: grid;
+    gap: 8px;
+    margin: 13px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.detail-preparation li {
+    position: relative;
+    padding-left: 22px;
+    color: #605769;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.detail-preparation li::before {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #eee6f7;
+    content: "✓";
+    color: #704493;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 14px;
+    text-align: center;
+}
+
+.detail-process ol {
+    display: grid;
+    gap: 13px;
+    margin: 15px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.detail-process li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.detail-process li > span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    color: #68428e;
+    background: #f0e9f6;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.detail-process li > div {
+    display: grid;
+    gap: 3px;
+}
+
+.detail-process li strong {
+    color: #3d3447;
+    font-size: 11px;
+}
+
+.detail-profile-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+    border: 1px solid #e8ddf1;
+    border-radius: 16px;
+    background: linear-gradient(125deg, #f5effb, #fff9f7);
+}
+
+.detail-profile-symbol,
+.detail-related-service > span {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    color: #704493;
+    background: #ebe1f4;
+}
+
+.detail-profile-symbol .icon-svg,
+.detail-related-service .icon-svg {
+    width: 19px;
+    height: 19px;
+}
+
+.detail-profile-intro strong {
+    color: #382b45;
+    font-size: 13px;
+}
+
+.detail-profile-intro p,
+.detail-skills-section > p {
+    margin: 5px 0 0;
+}
+
+.detail-nurse-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.detail-skills-section {
+    margin-top: 10px;
+}
+
+.detail-skills-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.detail-skills-heading > span {
+    padding: 5px 9px;
+    border-radius: 999px;
+    color: #704493;
+    background: #f0e9f6;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.detail-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.detail-skill-chip {
+    padding: 7px 11px;
+    border: 1px solid #e2d5ee;
+    border-radius: 999px;
+    color: #60417c;
+    background: #f7f2fb;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.detail-skill-empty {
+    color: #746c7c;
+    background: #f7f6f8;
+}
+
+.detail-related-service {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 13px;
+    padding: 14px;
+    border: 1px solid #e9e2ee;
+    border-radius: 15px;
+    background: #fff;
+}
+
+.detail-related-service > div {
+    display: grid;
+    gap: 4px;
+}
+
+.detail-related-service strong {
+    color: #393140;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.detail-registration-note {
+    margin: 14px 0 0;
+}
+
+.detail-nurse-note {
+    margin-top: 16px;
+}
+
+.detail-nurse-note p {
+    margin: 8px 0 0;
+    font-size: 11px;
+}
+
+.detail-book-button {
+    margin-top: 22px;
+}
+
+@media (min-width: 761px) {
+    .dashboard-role-hero-admin .dashboard-role-photo img {
+        object-position: center 8%;
+    }
+
+    .dashboard-role-hero-nurse .dashboard-role-photo img {
+        object-position: center 12%;
+    }
+
+    .patient-hero-image img {
+        object-position: center 36%;
+    }
+
+    .photo-slideshow .photo-slide img[src$="healthcare-05.jpg"] {
+        object-position: center 26%;
+    }
+
+    .photo-slideshow .photo-slide img[src$="healthcare-01.jpg"] {
+        object-position: center 24%;
+    }
+
+    .photo-slideshow .photo-slide img[src$="healthcare-03.jpg"] {
+        object-position: center 6%;
+    }
+
+    .why-photo-wrap > img {
+        object-position: center 32%;
+    }
+}
+
+@media (max-width: 760px) {
+    .detail-care-modal {
+        width: calc(100vw - 22px);
+        max-height: 92vh;
+        padding: 20px;
+    }
+
+    .detail-facts-grid,
+    .detail-nurse-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-rule-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-price-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .detail-extra-price {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .detail-facts-grid,
+    .detail-nurse-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-booking-rules,
+    .detail-preparation,
+    .detail-process,
+    .detail-skills-section {
+        padding: 16px;
     }
 }
