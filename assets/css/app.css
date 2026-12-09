@@ -6735,3 +6735,55 @@ strong {
         display: none;
     }
 }
+
+/* Floating public navigation */
+.guest-nav {
+    position: sticky;
+    top: 12px;
+    z-index: 30;
+    width: calc(100% - 48px);
+    max-width: 1240px;
+    height: 76px;
+    margin: 12px auto 0;
+    padding-inline: clamp(20px, 3vw, 36px);
+    border: 1px solid rgba(222, 209, 239, .82);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 14px 36px rgba(45, 34, 59, .1), 0 2px 8px rgba(45, 34, 59, .04);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+@media (max-width: 760px) {
+    .guest-nav {
+        top: 10px;
+        width: calc(100% - 28px);
+        height: 68px;
+        margin-top: 10px;
+        padding-inline: 18px;
+        border-radius: 21px;
+    }
+
+    .guest-nav nav {
+        top: calc(100% + 10px);
+        right: 0;
+        left: 0;
+        width: 100%;
+        padding: 14px;
+        border: 1px solid rgba(222, 209, 239, .9);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .97);
+        box-shadow: 0 16px 34px rgba(45, 34, 59, .13);
+    }
+}
+
+@media (max-width: 520px) {
+    .guest-nav {
+        top: 8px;
+        width: calc(100% - 20px);
+        height: 64px;
+        margin-top: 8px;
+        padding-inline: 14px;
+        border-radius: 19px;
+    }
+}
