@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS perawat (
 CREATE TABLE IF NOT EXISTS layanan (
     id_layanan INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nama_layanan VARCHAR(100) NOT NULL,
-    jenis ENUM('perawatan_luka','fisioterapi','pendampingan_lansia','pemeriksaan_rutin','ibu_bayi') NOT NULL UNIQUE,
+    jenis ENUM('perawatan_luka','fisioterapi','pendampingan_lansia','pemeriksaan_rutin','ibu_bayi') NOT NULL,
     deskripsi TEXT NOT NULL,
     satuan ENUM('kunjungan','sesi','jam','paket') NOT NULL,
     tarif_dasar DECIMAL(12,2) NOT NULL,
@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS booking (
     id_pasien INT UNSIGNED NOT NULL,
     id_layanan INT UNSIGNED NOT NULL,
     id_perawat INT UNSIGNED NULL,
+    preferensi_perawat_id INT UNSIGNED NULL,
     tanggal_kunjungan DATE NOT NULL,
     jam_mulai TIME NOT NULL,
     jam_selesai TIME NOT NULL,
@@ -75,7 +76,8 @@ CREATE TABLE IF NOT EXISTS booking (
     INDEX idx_booking_status (status),
     CONSTRAINT fk_booking_pasien FOREIGN KEY (id_pasien) REFERENCES pasien(id_pasien),
     CONSTRAINT fk_booking_layanan FOREIGN KEY (id_layanan) REFERENCES layanan(id_layanan),
-    CONSTRAINT fk_booking_perawat FOREIGN KEY (id_perawat) REFERENCES perawat(id_perawat) ON DELETE SET NULL
+    CONSTRAINT fk_booking_perawat FOREIGN KEY (id_perawat) REFERENCES perawat(id_perawat) ON DELETE SET NULL,
+    CONSTRAINT fk_booking_preferensi_perawat FOREIGN KEY (preferensi_perawat_id) REFERENCES perawat(id_perawat) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS catatan_kunjungan (

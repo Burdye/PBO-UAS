@@ -1,81 +1,249 @@
 (() => {
-    const form = document.querySelector('#booking-form');
-    const money = value => new Intl.NumberFormat('id-ID', {style:'currency',currency:'IDR',maximumFractionDigits:0}).format(value || 0);
-    if (form) {
-        const service = form.querySelector('#booking-service');
-        const units = form.querySelector('#booking-units');
-        const extra = form.querySelector('#booking-extra');
-        const optionLabel = form.querySelector('#option-label');
-        const serviceDescription = form.querySelector('#service-description');
-        const fields = {
-            service: document.querySelector('#summary-service'), description: document.querySelector('#summary-description'),
-            base: document.querySelector('#summary-base'), units: document.querySelector('#summary-units'),
-            adjustment: document.querySelector('#summary-adjustment'), total: document.querySelector('#summary-total'),
-            adjustmentRow: document.querySelector('#summary-adjustment-row'), unitLabels: document.querySelectorAll('.unit-label')
-        };
+    const currency = value => new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0,
+    }).format(value || 0);
+
+    const toast = message => {
+        const notice = document.querySelector('[data-care-toast]');
+        if (!notice) return;
+
+        notice.textContent = message;
+        notice.classList.add('is-visible');
+        window.clearTimeout(toast.timer);
+        toast.timer = window.setTimeout(() => notice.classList.remove('is-visible'), 3600);
+    };
+
+    const successFlash = document.querySelector('[data-flash-toast].alert-success');
+    if (successFlash) toast(successFlash.textContent.trim());
+
+    const dialogs = [...document.querySelectorAll('dialog.care-modal')];
+    const openDialog = dialog => {
+        if (!dialog || dialog.open) return;
+        dialog.showModal();
+        document.body.classList.add('modal-open');
+    };
+    const closeDialog = dialog => {
+        if (dialog?.open) dialog.close();
+    };
+
+    const filterNurseOptions = (select, serviceId) => {
+        if (!select) return;
+        let selectedStillAvailable = true;
+
+        [...select.options].slice(1).forEach(option => {
+            const supportedServices = (option.dataset.serviceIds || '')
+                .split(',')
+                .filter(Boolean);
+            const available = supportedServices.includes(String(serviceId));
+            option.disabled = !available;
+            option.hidden = !available;
+            if (option.selected && !available) selectedStillAvailable = false;
+        });
+
+        if (!selectedStillAvailable) select.value = '';
+    };
+
+    dialogs.forEach(dialog => {
+        dialog.addEventListener('close', () => {
+            if (!dialogs.some(item => item.open)) {
+                document.body.classList.remove('modal-open');
+            }
+        });
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) closeDialog(dialog);
+        });
+        dialog.querySelectorAll('[data-modal-close]').forEach(button => {
+            button.addEventListener('click', () => closeDialog(dialog));
+        });
+    });
+
+    document.querySelectorAll('[data-nav-toggle]').forEach(toggle => {
+        const menu = document.querySelector(toggle.getAttribute('aria-controls'));
+        if (!menu) return;
+
+        toggle.addEventListener('click', () => {
+            const isOpen = menu.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            toggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        });
+        menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            menu.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded', 'false');
+        }));
+    });
+
+    document.querySelectorAll('[data-auth-open]').forEach(button => {
+        button.addEventListener('click', event => {
+            const modal = document.querySelector('#auth-modal');
+            if (!modal) return;
+            event.preventDefault();
+            const tab = button.dataset.authOpen;
+            setAuthTab(tab === 'register' ? 'register' : 'login');
+            openDialog(modal);
+        });
+    });
+
+    const authTabs = [...document.querySelectorAll('[data-auth-tab]')];
+    const authPanels = [...document.querySelectorAll('[data-auth-panel]')];
+    function setAuthTab(name) {
+        authTabs.forEach(tab => {
+            const active = tab.dataset.authTab === name;
+            tab.classList.toggle('active', active);
+            tab.setAttribute('aria-selected', String(active));
+        });
+        authPanels.forEach(panel => panel.classList.toggle('hidden', panel.dataset.authPanel !== name));
+        const title = document.querySelector('#auth-modal-title');
+        if (title) title.textContent = name === 'register' ? 'Buat akun pasien' : 'Selamat datang';
+    }
+    authTabs.forEach(tab => tab.addEventListener('click', () => setAuthTab(tab.dataset.authTab)));
+
+    document.querySelectorAll('[data-booking-open]').forEach(button => {
+        button.addEventListener('click', event => {
+            const modal = document.querySelector('#booking-modal');
+            if (!modal) return;
+            event.preventDefault();
+            const selectedId = button.dataset.serviceId;
+            const select = modal.querySelector('#quick-service');
+            if (selectedId && select) {
+                select.value = selectedId;
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            const nurseSelect = modal.querySelector('#quick-nurse');
+            if (nurseSelect) {
+                nurseSelect.value = button.dataset.nurseId || '';
+                filterNurseOptions(nurseSelect, select?.value || '');
+            }
+            openDialog(modal);
+        });
+    });
+
+    document.querySelectorAll('[data-consult-open]').forEach(button => {
+        button.addEventListener('click', () => openDialog(document.querySelector('#consult-modal')));
+    });
+
+    const quickBooking = document.querySelector('#quick-booking-form');
+    if (quickBooking) {
+        const service = quickBooking.querySelector('#quick-service');
+        const nurse = quickBooking.querySelector('#quick-nurse');
+        const units = quickBooking.querySelector('#quick-units');
+        const estimate = quickBooking.querySelector('[data-quick-estimate]');
         const updateEstimate = () => {
             const option = service.options[service.selectedIndex];
-            if (!option) return;
-            const type = option.dataset.type;
-            const tariff = Number(option.dataset.tariff || 0);
-            const addition = Number(option.dataset.extra || 0);
-            const min = Number(option.dataset.min || 1);
-            const discountMin = Number(option.dataset.discountMin || 0);
-            const discount = Number(option.dataset.discount || 0);
-            const unitName = {perawatan_luka:'kunjungan',fisioterapi:'sesi',pendampingan_lansia:'jam',pemeriksaan_rutin:'paket',ibu_bayi:'kunjungan'}[type] || 'unit';
-            units.min = min;
-            if (Number(units.value) < min) units.value = min;
-            const amount = Math.max(min, Number(units.value || min));
-            const optional = ['perawatan_luka','pemeriksaan_rutin'].includes(type);
-            extra.checked = optional && extra.checked;
-            extra.disabled = !optional;
-            optionLabel.textContent = type === 'perawatan_luka' ? 'Luka kategori berat' : (type === 'pemeriksaan_rutin' ? 'Paket pemeriksaan lengkap' : 'Tidak ada biaya tambahan untuk layanan ini');
-            form.querySelector('.check-field').classList.toggle('muted', !optional);
-            const packageOnly = type === 'pemeriksaan_rutin';
+            if (!option?.value) {
+                estimate.textContent = 'Pilih layanan';
+                return;
+            }
+            const minimum = Number(option.dataset.min || 1);
+            const packageOnly = option.dataset.type === 'pemeriksaan_rutin';
+            units.min = minimum;
             units.readOnly = packageOnly;
-            units.value = packageOnly ? 1 : amount;
-            const lineCount = packageOnly ? 1 : amount;
-            const base = tariff * lineCount;
-            const surcharge = optional && extra.checked ? addition : 0;
-            const discounted = type === 'fisioterapi' && discountMin > 0 && amount >= discountMin ? base * discount / 100 : 0;
-            const total = Math.max(0, base + surcharge - discounted);
-            fields.service.textContent = option.text.split(' · ')[0];
-            fields.description.textContent = option.dataset.description || 'Layanan homecare profesional dengan jadwal kunjungan teratur.';
-            fields.base.textContent = money(base);
-            fields.units.textContent = packageOnly ? '1 paket' : `${amount} ${unitName}`;
-            fields.unitLabels.forEach(label => label.textContent = unitName);
-            fields.adjustmentRow.classList.toggle('hidden', surcharge === 0 && discounted === 0);
-            fields.adjustment.textContent = surcharge ? `+ ${money(surcharge)}` : `− ${money(discounted)}`;
-            fields.total.textContent = money(total);
-            serviceDescription.textContent = `Tarif ${money(tariff)} per ${unitName}${min > 1 ? ` · minimal ${min} ${unitName}` : ''}${type === 'fisioterapi' ? ` · diskon ${discount}% mulai ${discountMin} sesi` : ''}`;
-            
+            units.value = packageOnly ? 1 : Math.max(minimum, Number(units.value || minimum));
+            estimate.textContent = `${currency(Number(option.dataset.price) * Number(units.value))} / ${option.dataset.unit}`;
+            filterNurseOptions(nurse, option.value);
         };
         service.addEventListener('change', updateEstimate);
         units.addEventListener('input', updateEstimate);
-        extra.addEventListener('change', updateEstimate);
         updateEstimate();
     }
-    document.querySelectorAll('[data-payment-method]').forEach(select => {
-        const form = select.closest('form');
-        const proof = form.querySelector('.payment-proof');
-        const code = form.querySelector('.payment-code');
-        const file = proof.querySelector('input[type=file]');
-        const transaction = code.querySelector('input');
-        const update = () => {
-            const method = select.value;
-            proof.classList.toggle('hidden', method === 'tunai');
-            code.classList.toggle('hidden', method !== 'ewallet');
-            file.required = method === 'transfer';
-            transaction.required = method === 'ewallet' && !file.files.length;
-        };
-        select.addEventListener('change', update);
-        file.addEventListener('change', () => { transaction.required = select.value === 'ewallet' && !file.files.length; });
-        update();
+
+    let detailServiceId = '';
+    let detailNurseId = '';
+    document.querySelectorAll('[data-detail-open]').forEach(button => {
+        button.addEventListener('click', () => {
+            const modal = document.querySelector('#detail-modal');
+            if (!modal) return;
+            detailServiceId = button.dataset.detailService || '';
+            detailNurseId = button.dataset.detailNurse || '';
+            modal.querySelector('[data-detail-title]').textContent = button.dataset.detailTitle || 'Detail Carevia';
+            modal.querySelector('[data-detail-type-label]').textContent = button.dataset.detailType || 'INFORMASI CAREVIA';
+            modal.querySelector('[data-detail-description]').textContent = button.dataset.detailDescription || '';
+            modal.querySelector('[data-detail-price]').textContent = button.dataset.detailPrice || '';
+            const image = modal.querySelector('[data-detail-image]');
+            image.src = button.dataset.detailImage || 'assets/img/team/healthcare-05.jpg';
+            image.alt = `Foto ilustrasi ${button.dataset.detailTitle || 'tenaga kesehatan Carevia'}`;
+            modal.querySelector('[data-detail-book]').textContent = detailNurseId
+                ? 'Pilih perawat ini →'
+                : 'Pesan layanan ini →';
+            openDialog(modal);
+        });
     });
-    document.querySelectorAll('form[data-confirm]').forEach(form => form.addEventListener('submit', event => {
-        if (!window.confirm(form.dataset.confirm)) event.preventDefault();
-    }));
-    document.querySelectorAll('[data-slideshow]').forEach(slideshow => {
+    document.querySelector('[data-detail-book]')?.addEventListener('click', () => {
+        closeDialog(document.querySelector('#detail-modal'));
+        const modal = document.querySelector('#booking-modal');
+        const select = modal?.querySelector('#quick-service');
+        if (detailServiceId && select) {
+            select.value = detailServiceId;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        const nurse = modal?.querySelector('#quick-nurse');
+        if (nurse) {
+            nurse.value = detailNurseId || '';
+            filterNurseOptions(nurse, select?.value || '');
+        }
+        openDialog(modal);
+    });
+
+    document.querySelectorAll('[data-info-open]').forEach(button => {
+        button.addEventListener('click', () => {
+            const modal = document.querySelector('#info-modal');
+            const title = modal?.querySelector('#info-modal-title');
+            const content = modal?.querySelector('[data-info-content]');
+            if (!modal || !title || !content) return;
+            const information = button.dataset.infoOpen === 'privacy'
+                ? ['Privasi pasien', 'Informasi kesehatan yang Anda kirim melalui pesanan tersedia bagi pasien, admin, dan tenaga kesehatan yang ditugaskan. Gunakan data yang diperlukan untuk mengatur perawatan.']
+                : ['Syarat layanan', 'Carevia membantu mengatur permintaan layanan homecare. Pesanan akan ditinjau admin sebelum perawat ditugaskan. Estimasi biaya dapat berubah sesuai detail layanan.'];
+            title.textContent = information[0];
+            content.textContent = information[1];
+            openDialog(modal);
+        });
+    });
+
+    const serviceCards = [...document.querySelectorAll('[data-service-card]')];
+    let activeServiceFilter = 'all';
+    let serviceSearchTerm = '';
+    const updateServiceGrid = () => {
+        let visible = 0;
+        serviceCards.forEach(card => {
+            const matchesFilter = activeServiceFilter === 'all' || card.dataset.category === activeServiceFilter;
+            const matchesSearch = (card.dataset.search || '').includes(serviceSearchTerm);
+            const show = matchesFilter && matchesSearch;
+            card.classList.toggle('hidden', !show);
+            visible += Number(show);
+        });
+        document.querySelector('[data-service-empty]')?.classList.toggle('hidden', visible > 0);
+    };
+    document.querySelectorAll('[data-service-filter]').forEach(button => {
+        button.addEventListener('click', () => {
+            activeServiceFilter = button.dataset.serviceFilter;
+            document.querySelectorAll('[data-service-filter]').forEach(filter => {
+                const active = filter === button;
+                filter.classList.toggle('active', active);
+                filter.setAttribute('aria-pressed', String(active));
+            });
+            updateServiceGrid();
+        });
+    });
+    document.querySelector('[data-service-search]')?.addEventListener('input', event => {
+        serviceSearchTerm = event.target.value.trim().toLocaleLowerCase('id');
+        updateServiceGrid();
+    });
+
+    const nurseCards = [...document.querySelectorAll('[data-nurse-card]')];
+    document.querySelector('[data-nurse-search]')?.addEventListener('input', event => {
+        const query = event.target.value.trim().toLocaleLowerCase('id');
+        let visible = 0;
+        nurseCards.forEach(card => {
+            const show = (card.dataset.search || '').includes(query);
+            card.classList.toggle('hidden', !show);
+            visible += Number(show);
+        });
+        document.querySelector('[data-nurse-empty]')?.classList.toggle('hidden', visible > 0);
+    });
+
+    const slideshows = document.querySelectorAll('[data-slideshow]');
+    slideshows.forEach(slideshow => {
         const slides = [...slideshow.querySelectorAll('[data-slide]')];
         const dots = [...slideshow.querySelectorAll('[data-slide-to]')];
         if (slides.length < 2) return;
@@ -89,13 +257,15 @@
             });
             dots.forEach((dot, i) => {
                 dot.classList.toggle('active', i === current);
-                dot.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+                dot.setAttribute('aria-pressed', String(i === current));
             });
         };
         const stop = () => window.clearInterval(timer);
         const start = () => {
             stop();
-            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => show(current + 1), 5200);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                timer = window.setInterval(() => show(current + 1), 5200);
+            }
         };
         slideshow.querySelector('[data-slide-prev]')?.addEventListener('click', () => { show(current - 1); start(); });
         slideshow.querySelector('[data-slide-next]')?.addEventListener('click', () => { show(current + 1); start(); });
@@ -106,4 +276,195 @@
         slideshow.addEventListener('focusout', start);
         start();
     });
+
+    const testimonials = [...document.querySelectorAll('[data-testimonial]')];
+    const testimonialTrack = document.querySelector('[data-testimonial-track]');
+    const testimonialDots = [...document.querySelectorAll('[data-testimonial-to]')];
+    let testimonialIndex = 0;
+    const showTestimonial = index => {
+        if (!testimonials.length || !testimonialTrack) return;
+        testimonialIndex = (index + testimonials.length) % testimonials.length;
+        testimonialTrack.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+        testimonials.forEach((item, i) => item.classList.toggle('is-active', i === testimonialIndex));
+        testimonialDots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === testimonialIndex);
+            dot.setAttribute('aria-pressed', String(i === testimonialIndex));
+        });
+    };
+    document.querySelector('[data-testimonial-prev]')?.addEventListener('click', () => showTestimonial(testimonialIndex - 1));
+    document.querySelector('[data-testimonial-next]')?.addEventListener('click', () => showTestimonial(testimonialIndex + 1));
+    testimonialDots.forEach(dot => dot.addEventListener('click', () => showTestimonial(Number(dot.dataset.testimonialTo))));
+
+    const consultationThread = document.querySelector('[data-consult-thread]');
+    const addChatMessage = (message, className) => {
+        if (!consultationThread) return;
+        const item = document.createElement('p');
+        item.className = `consult-message ${className}`;
+        item.textContent = message;
+        consultationThread.append(item);
+        consultationThread.scrollTop = consultationThread.scrollHeight;
+    };
+    const consultReply = topic => {
+        const replies = {
+            layanan: 'Carevia menyediakan perawatan luka, fisioterapi, pendampingan lansia, pemeriksaan kesehatan, cek laboratorium di rumah, serta perawatan ibu dan bayi. Anda dapat melihat detailnya pada bagian Layanan.',
+            biaya: 'Tarif awal tersedia di setiap kartu layanan. Estimasi akhir dihitung dari layanan, jumlah unit, dan opsi tambahan.',
+            jadwal: 'Pilih tanggal dan waktu antara pukul 07.00–19.00. Pesanan perlu dibuat setidaknya dua jam sebelum kunjungan.',
+        };
+        addChatMessage(({ layanan: 'Pilih layanan', biaya: 'Informasi biaya', jadwal: 'Atur jadwal' })[topic] || topic, 'user-message');
+        addChatMessage(replies[topic] || 'Terima kasih sudah menghubungi Carevia. Untuk membuat pesanan, pilih layanan dan masuk ke akun pasien.', 'assistant-message');
+    };
+    document.querySelectorAll('[data-consult-reply]').forEach(button => {
+        button.addEventListener('click', () => consultReply(button.dataset.consultReply));
+    });
+    document.querySelector('[data-consult-form]')?.addEventListener('submit', event => {
+        event.preventDefault();
+        const input = event.currentTarget.querySelector('input');
+        const message = input.value.trim();
+        if (!message) return;
+        addChatMessage(message, 'user-message');
+        consultReplyForText(message);
+        input.value = '';
+    });
+    function consultReplyForText(message) {
+        const text = message.toLocaleLowerCase('id');
+        if (text.includes('biaya') || text.includes('harga') || text.includes('tarif')) {
+            addChatMessage('Tarif awal setiap perawatan tercantum pada kartu layanan. Buka detail layanan untuk membaca informasi lebih lanjut.', 'assistant-message');
+        } else if (text.includes('jadwal') || text.includes('jam') || text.includes('tanggal')) {
+            addChatMessage('Jadwal tersedia mulai pukul 07.00 sampai 19.00. Silakan buka Pesan Layanan untuk mengisi tanggal dan waktu yang diinginkan.', 'assistant-message');
+        } else {
+            addChatMessage('Terima kasih sudah bertanya. Lihat daftar layanan atau buat pesanan agar admin dapat membantu memilih perawatan yang sesuai.', 'assistant-message');
+        }
+    }
+
+    document.querySelector('[data-newsletter-form]')?.addEventListener('submit', event => {
+        event.preventDefault();
+        event.currentTarget.reset();
+        toast('Terima kasih. Formulir info kesehatan berhasil dikirim sebagai simulasi.');
+    });
+
+    document.querySelectorAll('details').forEach(item => {
+        item.addEventListener('toggle', () => {
+            if (!item.open || !item.closest('.faq-list')) return;
+            item.closest('.faq-list').querySelectorAll('details[open]').forEach(other => {
+                if (other !== item) other.open = false;
+            });
+        });
+    });
+
+    document.querySelectorAll('form[data-confirm]').forEach(form => form.addEventListener('submit', event => {
+        if (!window.confirm(form.dataset.confirm)) event.preventDefault();
+    }));
+
+    document.querySelectorAll('[data-payment-method]').forEach(select => {
+        const form = select.closest('form');
+        const proof = form.querySelector('.payment-proof');
+        const code = form.querySelector('.payment-code');
+        const file = proof.querySelector('input[type=file]');
+        const transaction = code.querySelector('input');
+        const updatePaymentFields = () => {
+            const method = select.value;
+            proof.classList.toggle('hidden', method === 'tunai');
+            code.classList.toggle('hidden', method !== 'ewallet');
+            file.required = method === 'transfer';
+            transaction.required = method === 'ewallet' && !file.files.length;
+        };
+        select.addEventListener('change', updatePaymentFields);
+        file.addEventListener('change', () => {
+            transaction.required = select.value === 'ewallet' && !file.files.length;
+        });
+        updatePaymentFields();
+    });
+
+    const bookingForm = document.querySelector('#booking-form');
+    if (bookingForm) {
+        const service = bookingForm.querySelector('#booking-service');
+        const nurse = bookingForm.querySelector('#booking-nurse');
+        const units = bookingForm.querySelector('#booking-units');
+        const extra = bookingForm.querySelector('#booking-extra');
+        const optionLabel = bookingForm.querySelector('#option-label');
+        const serviceDescription = bookingForm.querySelector('#service-description');
+        const fields = {
+            service: document.querySelector('#summary-service'),
+            description: document.querySelector('#summary-description'),
+            base: document.querySelector('#summary-base'),
+            units: document.querySelector('#summary-units'),
+            adjustment: document.querySelector('#summary-adjustment'),
+            total: document.querySelector('#summary-total'),
+            adjustmentRow: document.querySelector('#summary-adjustment-row'),
+            unitLabels: document.querySelectorAll('.unit-label'),
+        };
+        const updateEstimate = () => {
+            const option = service.options[service.selectedIndex];
+            if (!option) return;
+            filterNurseOptions(nurse, option.value);
+            const type = option.dataset.type;
+            const tariff = Number(option.dataset.tariff || 0);
+            const addition = Number(option.dataset.extra || 0);
+            const minimum = Number(option.dataset.min || 1);
+            const discountMinimum = Number(option.dataset.discountMin || 0);
+            const discountPercent = Number(option.dataset.discount || 0);
+            const unitName = {
+                perawatan_luka: 'kunjungan',
+                fisioterapi: 'sesi',
+                pendampingan_lansia: 'jam',
+                pemeriksaan_rutin: 'paket',
+                ibu_bayi: 'kunjungan',
+            }[type] || 'unit';
+
+            units.min = minimum;
+            if (Number(units.value) < minimum) units.value = minimum;
+            const amount = Math.max(minimum, Number(units.value || minimum));
+            const supportsExtra = ['perawatan_luka', 'pemeriksaan_rutin'].includes(type);
+            extra.checked = supportsExtra && extra.checked;
+            extra.disabled = !supportsExtra;
+            optionLabel.textContent = type === 'perawatan_luka'
+                ? 'Luka kategori berat'
+                : type === 'pemeriksaan_rutin'
+                    ? 'Paket pemeriksaan lengkap'
+                    : 'Tidak ada biaya tambahan untuk layanan ini';
+            bookingForm.querySelector('.check-field').classList.toggle('muted', !supportsExtra);
+
+            const packageOnly = type === 'pemeriksaan_rutin';
+            units.readOnly = packageOnly;
+            units.value = packageOnly ? 1 : amount;
+            const lineCount = packageOnly ? 1 : amount;
+            const base = tariff * lineCount;
+            const surcharge = supportsExtra && extra.checked ? addition : 0;
+            const discount = type === 'fisioterapi'
+                && discountMinimum > 0
+                && amount >= discountMinimum
+                ? base * discountPercent / 100
+                : 0;
+            const total = Math.max(0, base + surcharge - discount);
+
+            fields.service.textContent = option.text.split(' · ')[0];
+            fields.description.textContent = option.dataset.description || 'Layanan homecare profesional dengan jadwal kunjungan teratur.';
+            fields.base.textContent = currency(base);
+            fields.units.textContent = packageOnly ? '1 paket' : `${amount} ${unitName}`;
+            fields.unitLabels.forEach(label => { label.textContent = unitName; });
+            fields.adjustmentRow.classList.toggle('hidden', surcharge === 0 && discount === 0);
+            fields.adjustment.textContent = surcharge ? `+ ${currency(surcharge)}` : `− ${currency(discount)}`;
+            fields.total.textContent = currency(total);
+            serviceDescription.textContent = `Tarif ${currency(tariff)} per ${unitName}${minimum > 1 ? ` · minimal ${minimum} ${unitName}` : ''}${type === 'fisioterapi' ? ` · diskon ${discountPercent}% mulai ${discountMinimum} sesi` : ''}`;
+        };
+        service.addEventListener('change', updateEstimate);
+        units.addEventListener('input', updateEstimate);
+        extra.addEventListener('change', updateEstimate);
+        updateEstimate();
+    }
+
+    const sections = [...document.querySelectorAll('main.landing section[id]')];
+    if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const id = entry.target.id;
+                document.querySelectorAll('[data-nav-link]').forEach(link => {
+                    const active = new URL(link.href).hash === `#${id}`;
+                    link.classList.toggle('is-current', active);
+                });
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        sections.forEach(section => observer.observe(section));
+    }
 })();
