@@ -337,24 +337,6 @@
         start();
     });
 
-    const testimonials = [...document.querySelectorAll('[data-testimonial]')];
-    const testimonialTrack = document.querySelector('[data-testimonial-track]');
-    const testimonialDots = [...document.querySelectorAll('[data-testimonial-to]')];
-    let testimonialIndex = 0;
-    const showTestimonial = index => {
-        if (!testimonials.length || !testimonialTrack) return;
-        testimonialIndex = (index + testimonials.length) % testimonials.length;
-        testimonialTrack.style.transform = `translateX(-${testimonialIndex * 100}%)`;
-        testimonials.forEach((item, i) => item.classList.toggle('is-active', i === testimonialIndex));
-        testimonialDots.forEach((dot, i) => {
-            dot.classList.toggle('active', i === testimonialIndex);
-            dot.setAttribute('aria-pressed', String(i === testimonialIndex));
-        });
-    };
-    document.querySelector('[data-testimonial-prev]')?.addEventListener('click', () => showTestimonial(testimonialIndex - 1));
-    document.querySelector('[data-testimonial-next]')?.addEventListener('click', () => showTestimonial(testimonialIndex + 1));
-    testimonialDots.forEach(dot => dot.addEventListener('click', () => showTestimonial(Number(dot.dataset.testimonialTo))));
-
     const consultationThread = document.querySelector('[data-consult-thread]');
     const addChatMessage = (message, className) => {
         if (!consultationThread) return;

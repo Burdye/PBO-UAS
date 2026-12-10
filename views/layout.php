@@ -37,7 +37,7 @@ $titles = [
 ];
 ?>
 <!doctype html>
-<html lang="id">
+<html lang="id" class="<?= $user ? 'app-document' : ($page === 'home' ? 'home-document' : 'guest-document') ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -175,7 +175,7 @@ $titles = [
             <a data-nav-link href="index.php?page=home#layanan">Layanan</a>
             <a data-nav-link href="index.php?page=home#tenaga-medis">Tenaga medis</a>
             <a data-nav-link href="index.php?page=home#cara-kerja">Cara kerja</a>
-            <a data-nav-link href="index.php?page=home#testimoni">Testimoni</a>
+            <a data-nav-link href="index.php?page=home#galeri-layanan">Galeri</a>
             <a data-nav-link href="index.php?page=home#faq">FAQ</a>
             <a href="index.php?page=login" class="guest-login button button-ghost button-sm" data-auth-open="login">Masuk</a>
             <a

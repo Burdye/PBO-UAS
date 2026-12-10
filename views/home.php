@@ -1,18 +1,58 @@
 <?php
+$carePhotos = [
+    'home-check' => [
+        'src' => 'https://images.pexels.com/photos/7446763/pexels-photo-7446763.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        'alt' => 'Tenaga kesehatan memeriksa tekanan darah pasien lansia di rumah',
+        'credit' => 'Gustavo Fring / Pexels',
+        'source' => 'https://www.pexels.com/photo/a-man-checking-the-elderly-woman-s-blood-pressure-using-sphygmomanometer-7446763/',
+    ],
+    'resting-patient' => [
+        'src' => 'https://images.pexels.com/photos/6753271/pexels-photo-6753271.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        'alt' => 'Pasien beristirahat saat tekanan darahnya diperiksa di rumah',
+        'credit' => 'Pavel Danilyuk / Pexels',
+        'source' => 'https://www.pexels.com/photo/photo-of-a-sick-woman-6753271/',
+    ],
+    'home-visit' => [
+        'src' => 'https://images.pexels.com/photos/6753336/pexels-photo-6753336.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        'alt' => 'Tenaga kesehatan mendampingi pasien saat kunjungan rumah',
+        'credit' => 'Pavel Danilyuk / Pexels',
+        'source' => 'https://www.pexels.com/photo/people-looking-at-a-sick-woman-by-the-door-6753336/',
+    ],
+    'rehabilitation' => [
+        'src' => 'https://images.pexels.com/photos/7551611/pexels-photo-7551611.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        'alt' => 'Pendamping membantu lansia melakukan latihan gerak',
+        'credit' => 'Kampus Production / Pexels',
+        'source' => 'https://www.pexels.com/photo/a-man-doing-an-exercise-7551611/',
+    ],
+    'mother-baby' => [
+        'src' => 'https://images.pexels.com/photos/19550890/pexels-photo-19550890.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        'alt' => 'Dokter mengunjungi keluarga dan bayi di rumah',
+        'credit' => 'Jonathan Borba / Pexels',
+        'source' => 'https://www.pexels.com/photo/a-woman-is-holding-a-baby-while-another-woman-is-holding-a-baby-19550890/',
+    ],
+    'wound-care' => [
+        'src' => 'https://images.pexels.com/photos/5721555/pexels-photo-5721555.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        'alt' => 'Tenaga kesehatan membalut tangan pasien dengan kasa',
+        'credit' => 'cottonbro studio / Pexels',
+        'source' => 'https://www.pexels.com/photo/a-person-getting-his-hand-bandaged-5721555/',
+    ],
+    'lab-check' => [
+        'src' => 'https://images.pexels.com/photos/6285378/pexels-photo-6285378.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        'alt' => 'Perawat mengambil sampel darah pasien untuk pemeriksaan',
+        'credit' => 'Gustavo Fring / Pexels',
+        'source' => 'https://www.pexels.com/photo/nurse-testing-patient-6285378/',
+    ],
+];
 $servicePhotos = [
-    'healthcare-01.jpg',
-    'healthcare-02.jpg',
-    'healthcare-03.jpg',
-    'healthcare-04.jpg',
-    'healthcare-05.jpg',
+    'perawatan_luka' => 'wound-care',
+    'fisioterapi' => 'rehabilitation',
+    'pendampingan_lansia' => 'home-visit',
+    'ibu_bayi' => 'mother-baby',
+    'pemeriksaan_rutin' => 'home-check',
 ];
 $activeNurses = array_values(array_filter(
     $nurses,
     static fn (array $nurse): bool => (bool) $nurse['status_aktif']
-));
-$nurseStrCount = count(array_filter(
-    $activeNurses,
-    static fn (array $nurse): bool => trim((string) $nurse['no_str']) !== ''
 ));
 $nursePhotos = [
     'healthcare-01.jpg',
@@ -26,47 +66,44 @@ $nursePhotos = [
         <div class="hero-copy">
             <div class="eyebrow"><span class="eyebrow-dot"></span> LAYANAN HOMECARE TERPERCAYA</div>
             <h1 id="hero-title">Perawatan hangat,<br><em>hadir di rumah.</em></h1>
-            <p class="hero-description">
-                Temukan tenaga kesehatan untuk merawat Anda dan keluarga. Pilih layanan,
-                atur jadwal, dan pantau kunjungan dengan lebih mudah bersama Carevia.
-            </p>
+            <p class="hero-description">Pesan perawatan di rumah, atur jadwal, dan lihat catatan kunjungan dalam satu tempat.</p>
             <div class="hero-actions">
                 <button class="button button-primary button-lg" type="button" data-booking-open>
-                    Pesan perawat sekarang <?= svgIcon('arrow-right') ?>
+                    Pesan layanan <?= svgIcon('arrow-right') ?>
                 </button>
                 <button class="button button-ghost button-lg" type="button" data-consult-open>
-                    Konsultasi gratis <?= svgIcon('heart') ?>
+                    Tanya Carevia <?= svgIcon('heart') ?>
                 </button>
             </div>
             <div class="hero-metrics" aria-label="Informasi layanan Carevia">
-                <div><strong><?= $nurseStrCount ?> STR</strong><span>tercatat pada profil aktif</span></div>
-                <div><strong><?= count($servicesList) ?> layanan</strong><span>untuk kebutuhan keluarga</span></div>
-                <div><strong>07–19</strong><span>pilihan jam kunjungan</span></div>
+                <div><strong><?= count($activeNurses) ?> perawat</strong><span>profil aktif</span></div>
+                <div><strong><?= count($servicesList) ?> layanan</strong><span>tersedia untuk dipesan</span></div>
+                <div><strong>07.00–19.00</strong><span>jam kunjungan</span></div>
             </div>
         </div>
 
         <div class="hero-art photo-slideshow" data-slideshow aria-label="Foto layanan homecare Carevia">
             <div class="photo-slides" aria-live="polite">
                 <figure class="photo-slide is-active" data-slide aria-hidden="false">
-                    <img src="assets/img/team/healthcare-05.jpg" alt="Dokter homecare siap mendampingi keluarga" fetchpriority="high">
-                    <figcaption>Perhatian dan perawatan, langsung di rumah.</figcaption>
+                    <img src="<?= e($carePhotos['home-visit']['src']) ?>" alt="<?= e($carePhotos['home-visit']['alt']) ?>" fetchpriority="high">
+                    <figcaption>Kunjungan perawatan di rumah<small><a href="<?= e($carePhotos['home-visit']['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($carePhotos['home-visit']['credit']) ?></a></small></figcaption>
                 </figure>
                 <figure class="photo-slide" data-slide aria-hidden="true">
-                    <img src="assets/img/team/healthcare-01.jpg" alt="Tenaga kesehatan perempuan Carevia" loading="lazy">
-                    <figcaption>Tenaga kesehatan yang dekat dengan keluarga.</figcaption>
+                    <img src="<?= e($carePhotos['resting-patient']['src']) ?>" alt="<?= e($carePhotos['resting-patient']['alt']) ?>" loading="lazy">
+                    <figcaption>Perawatan sesuai kondisi pasien<small><a href="<?= e($carePhotos['resting-patient']['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($carePhotos['resting-patient']['credit']) ?></a></small></figcaption>
                 </figure>
                 <figure class="photo-slide" data-slide aria-hidden="true">
-                    <img src="assets/img/team/healthcare-03.jpg" alt="Dokter homecare berpengalaman" loading="lazy">
-                    <figcaption>Langkah perawatan yang lebih tenang.</figcaption>
+                    <img src="<?= e($carePhotos['mother-baby']['src']) ?>" alt="<?= e($carePhotos['mother-baby']['alt']) ?>" loading="lazy">
+                    <figcaption>Dukungan kesehatan ibu dan bayi<small><a href="<?= e($carePhotos['mother-baby']['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($carePhotos['mother-baby']['credit']) ?></a></small></figcaption>
                 </figure>
             </div>
             <div class="photo-shade"></div>
             <div class="photo-kicker"><?= svgIcon('cross') ?> CAREVIA HOMECARE</div>
             <div class="care-badge">
                 <span class="care-heart"><?= svgIcon('heart') ?></span>
-                <span><strong>Merawat dengan hati</strong><small>nyaman · aman · tepercaya</small></span>
+                <span><strong>Perawatan di rumah</strong><small>untuk pasien dan keluarga</small></span>
             </div>
-            <div class="hero-stats"><strong>5<span>+</span></strong><small>pilihan layanan<br>untuk keluarga</small></div>
+            <div class="hero-stats"><strong>Rp</strong><small>tarif dasar<br>terlihat di layanan</small></div>
             <div class="slider-controls">
                 <button type="button" class="slider-arrow" data-slide-prev aria-label="Foto sebelumnya"><?= svgIcon('chevron-left') ?></button>
                 <div class="slider-dots">
@@ -83,8 +120,8 @@ $nursePhotos = [
         <div class="section-heading">
             <div>
                 <div class="eyebrow">LAYANAN HOMECARE</div>
-                <h2 id="services-title">Perhatian untuk setiap kebutuhan</h2>
-                <p>Pilih layanan yang sesuai, dengan tarif yang ditampilkan sejak awal.</p>
+                <h2 id="services-title">Pilih perawatan yang dibutuhkan</h2>
+                <p>Bandingkan jenis layanan dan tarif awal sebelum memesan.</p>
             </div>
             <button type="button" class="text-link" data-booking-open>Lihat jadwal layanan <?= svgIcon('arrow-right') ?></button>
         </div>
@@ -96,7 +133,7 @@ $nursePhotos = [
                 <button type="button" class="filter-chip" data-service-filter="perawatan_luka" aria-pressed="false">Perawatan luka</button>
                 <button type="button" class="filter-chip" data-service-filter="fisioterapi" aria-pressed="false">Fisioterapi</button>
                 <button type="button" class="filter-chip" data-service-filter="ibu_bayi" aria-pressed="false">Ibu & bayi</button>
-                <button type="button" class="filter-chip" data-service-filter="pemeriksaan_rutin" aria-pressed="false">Cek lab di rumah</button>
+                <button type="button" class="filter-chip" data-service-filter="pemeriksaan_rutin" aria-pressed="false">Pemeriksaan</button>
             </div>
             <label class="search-field">
                 <span aria-hidden="true"><?= svgIcon('search') ?></span>
@@ -105,19 +142,25 @@ $nursePhotos = [
         </div>
 
         <div class="service-grid guest-service-grid landing-service-grid" data-service-grid>
-            <?php foreach ($servicesList as $index => $service): ?>
-                <?php $photo = $servicePhotos[$index % count($servicePhotos)]; ?>
+            <?php foreach ($servicesList as $service): ?>
+                <?php
+                $photoKey = $servicePhotos[$service->getJenis()] ?? 'resting-patient';
+                if ($service->getJenis() === 'pemeriksaan_rutin' && stripos($service->getNama(), 'laboratorium') !== false) {
+                    $photoKey = 'lab-check';
+                }
+                $photo = $carePhotos[$photoKey];
+                ?>
                 <article
                     class="service-card landing-service-card"
                     data-service-card
                     data-category="<?= e($service->getJenis()) ?>"
                     data-search="<?= e(strtolower($service->getNama() . ' ' . $service->getDeskripsi())) ?>"
                 >
-                    <img class="service-photo" src="assets/img/team/<?= e($photo) ?>" alt="Ilustrasi <?= e(strtolower($service->getNama())) ?>" loading="lazy">
+                    <img class="service-photo" src="<?= e($photo['src']) ?>" alt="<?= e($photo['alt']) ?>" loading="lazy">
                     <div class="service-card-body">
                         <div class="service-card-topline">
                             <span class="service-icon service-icon-<?= e($service->getJenis()) ?>"><?= serviceIcon($service->getJenis()) ?></span>
-                            <span class="service-tag">Homecare</span>
+                            <span class="service-tag"><?= e(ucwords(str_replace('_', ' ', $service->getJenis()))) ?></span>
                         </div>
                         <h3><?= e($service->getNama()) ?></h3>
                         <p><?= e($service->getDeskripsi()) ?></p>
@@ -132,7 +175,7 @@ $nursePhotos = [
                                 data-detail-description="<?= e($service->getDeskripsi()) ?>"
                                 data-detail-price="<?= e(money($service->getTarif())) ?>"
                                 data-detail-type="<?= e(ucwords(str_replace('_', ' ', $service->getJenis()))) ?>"
-                                data-detail-image="assets/img/team/<?= e($photo) ?>"
+                                data-detail-image="<?= e($photo['src']) ?>"
                                 data-detail-service="<?= $service->getId() ?>"
                                 data-detail-unit="<?= e($service->getSatuan()) ?>"
                                 data-detail-minimum="<?= $service->getMinimalUnit() ?>"
@@ -158,8 +201,8 @@ $nursePhotos = [
         <div class="why-content">
             <header class="why-heading">
                 <span class="why-kicker"><?= svgIcon('sparkles') ?> KENALI CAREVIA</span>
-                <h2 id="why-title">Partner homecare <em>terpercaya</em> untuk keluarga</h2>
-                <p>Perawatan profesional terasa lebih dekat saat dimulai dari rumah.</p>
+                <h2 id="why-title">Informasi perawatan <em>lebih jelas</em> sejak awal</h2>
+                <p>Layanan, tarif, jadwal, dan profil tersedia sebelum Anda memesan.</p>
             </header>
 
             <div class="why-layout">
@@ -167,25 +210,25 @@ $nursePhotos = [
                     <article class="why-point">
                         <span class="why-rule"></span>
                         <div>
-                            <h3>Layanan medis &amp; pendampingan</h3>
-                            <p>Dari perawatan luka dan terapi hingga bantuan aktivitas harian.</p>
+                            <h3>Jenis layanan beragam</h3>
+                            <p>Perawatan luka, fisioterapi, lansia, ibu dan bayi, serta pemeriksaan.</p>
                         </div>
                     </article>
                     <article class="why-point">
                         <span class="why-rule"></span>
                         <div>
-                            <h3>Pemantauan yang lebih teratur</h3>
-                            <p>Jadwal kunjungan dan catatan perawatan tersimpan di satu tempat.</p>
+                            <h3>Jadwal dan catatan</h3>
+                            <p>Lihat waktu kunjungan dan catatan tindakan pada akun pasien.</p>
                         </div>
                     </article>
                 </div>
 
                 <figure class="why-photo-wrap">
-                    <img src="assets/img/team/healthcare-05.jpg" alt="Dokter Carevia siap mendampingi kebutuhan kesehatan keluarga" loading="lazy">
-                    <span class="why-photo-tag"><?= svgIcon('cross') ?> CAREVIA HOMECARE</span>
+                    <img src="<?= e($carePhotos['home-visit']['src']) ?>" alt="<?= e($carePhotos['home-visit']['alt']) ?>" loading="lazy">
+                    <span class="why-photo-tag"><?= svgIcon('cross') ?> ILUSTRASI HOMECARE</span>
                     <figcaption class="why-photo-caption">
                         <span class="why-caption-icon"><?= svgIcon('heart') ?></span>
-                        <span><strong>Merawat dengan perhatian</strong><small>Disesuaikan untuk setiap keluarga</small></span>
+                        <span><strong>Kunjungan perawatan di rumah</strong><small><a href="<?= e($carePhotos['home-visit']['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($carePhotos['home-visit']['credit']) ?></a></small></span>
                     </figcaption>
                 </figure>
 
@@ -193,45 +236,18 @@ $nursePhotos = [
                     <article class="why-point">
                         <span class="why-rule"></span>
                         <div>
-                            <h3>Berpusat pada kenyamanan keluarga</h3>
-                            <p>Pasien mendapat perhatian dalam lingkungan yang familiar.</p>
+                            <h3>Tarif terlihat di awal</h3>
+                            <p>Tarif dasar dan satuan tercantum pada setiap layanan.</p>
                         </div>
                     </article>
                     <article class="why-point">
                         <span class="why-rule"></span>
                         <div>
-                            <h3>Tenaga kesehatan terdata</h3>
-                            <p>Profil dan keahlian perawat ditampilkan sebelum Anda memesan.</p>
+                            <h3>Profil perawat tersedia</h3>
+                            <p>Tinjau bidang keahlian dan pengalaman sebelum memilih.</p>
                         </div>
                     </article>
                 </div>
-            </div>
-
-            <div class="why-steps" aria-label="Ringkasan proses Carevia">
-                <article class="why-step-card">
-                    <span class="why-step-icon"><?= svgIcon('briefcase-medical') ?></span>
-                    <div class="why-step-copy">
-                        <span class="why-step-label">LANGKAH 01</span>
-                        <h3>Pilih layanan</h3>
-                        <p>Tentukan perawatan sesuai kebutuhan keluarga.</p>
-                    </div>
-                </article>
-                <article class="why-step-card">
-                    <span class="why-step-icon"><?= svgIcon('calendar') ?></span>
-                    <div class="why-step-copy">
-                        <span class="why-step-label">LANGKAH 02</span>
-                        <h3>Atur jadwal</h3>
-                        <p>Pilih waktu kunjungan dan lengkapi alamat.</p>
-                    </div>
-                </article>
-                <article class="why-step-card">
-                    <span class="why-step-icon"><?= svgIcon('home') ?></span>
-                    <div class="why-step-copy">
-                        <span class="why-step-label">LANGKAH 03</span>
-                        <h3>Care dimulai di rumah</h3>
-                        <p>Perawat datang setelah pesanan dikonfirmasi.</p>
-                    </div>
-                </article>
             </div>
         </div>
     </section>
@@ -240,8 +256,8 @@ $nursePhotos = [
         <div class="section-heading">
             <div>
                 <div class="eyebrow">TENAGA MEDIS</div>
-                <h2 id="team-title">Temukan tenaga kesehatan pilihan</h2>
-                <p>Profil berikut mengikuti data perawat aktif di Carevia.</p>
+                <h2 id="team-title">Perawat aktif</h2>
+                <p><?= count($activeNurses) ?> profil tersedia untuk ditinjau.</p>
             </div>
             <label class="search-field team-search-field">
                 <span aria-hidden="true"><?= svgIcon('search') ?></span>
@@ -320,64 +336,59 @@ $nursePhotos = [
                 <button type="button" class="button button-primary button-sm" data-booking-open>Lihat layanan <?= svgIcon('arrow-right') ?></button>
             </div>
         <?php endif; ?>
-        <p class="catalog-note">Foto profil merupakan ilustrasi. Data nama dan keahlian mengikuti akun demo yang tersedia.</p>
+        <p class="catalog-note">Foto profil hanya ilustrasi; nama dan keahlian mengikuti data aktif.</p>
     </section>
 
     <section class="steps-section landing-section" id="cara-kerja" aria-labelledby="steps-title">
         <div class="section-heading section-heading-centered">
             <div>
                 <div class="eyebrow">CARA KERJA</div>
-                <h2 id="steps-title">Empat langkah menuju perawatan</h2>
-                <p>Alur yang sederhana, dari memilih layanan sampai melihat catatan kunjungan.</p>
+                <h2 id="steps-title">Cara memesan layanan</h2>
+                <p>Empat langkah dari pemesanan hingga catatan kunjungan.</p>
             </div>
         </div>
         <div class="steps-grid">
-            <article class="step-card"><span class="step-number">01</span><span class="step-icon"><?= svgIcon('briefcase-medical') ?></span><h3>Pilih layanan</h3><p>Tentukan jenis perawatan yang dibutuhkan pasien.</p></article>
-            <article class="step-card"><span class="step-number">02</span><span class="step-icon"><?= svgIcon('calendar') ?></span><h3>Tentukan jadwal & lokasi</h3><p>Isi waktu, alamat kunjungan, dan catatan kebutuhan.</p></article>
-            <article class="step-card"><span class="step-number">03</span><span class="step-icon"><?= svgIcon('home') ?></span><h3>Perawat datang</h3><p>Admin mengatur perawat sesuai layanan dan jadwal.</p></article>
-            <article class="step-card"><span class="step-number">04</span><span class="step-icon"><?= svgIcon('clipboard-heart') ?></span><h3>Lihat perkembangan</h3><p>Baca catatan tindakan setelah kunjungan selesai.</p></article>
+            <article class="step-card"><span class="step-number">01</span><span class="step-icon"><?= svgIcon('briefcase-medical') ?></span><h3>Pilih layanan</h3><p>Lihat jenis perawatan dan tarif dasar.</p></article>
+            <article class="step-card"><span class="step-number">02</span><span class="step-icon"><?= svgIcon('calendar') ?></span><h3>Isi jadwal & lokasi</h3><p>Tentukan waktu dan alamat pasien.</p></article>
+            <article class="step-card"><span class="step-number">03</span><span class="step-icon"><?= svgIcon('home') ?></span><h3>Pesanan ditinjau</h3><p>Admin mengatur perawat yang sesuai.</p></article>
+            <article class="step-card"><span class="step-number">04</span><span class="step-icon"><?= svgIcon('clipboard-heart') ?></span><h3>Buka catatan</h3><p>Lihat catatan tindakan di akun pasien.</p></article>
         </div>
         <div class="care-network-note">
             <img src="assets/img/illustrations/care-network.svg" alt="Ilustrasi pasien, keluarga, dan tenaga kesehatan terhubung" loading="lazy">
-            <div><span class="eyebrow">SATU ALUR PERAWATAN</span><strong>Pasien, keluarga, dan tenaga kesehatan tetap terhubung.</strong><p>Informasi jadwal, layanan, dan kunjungan disusun dalam satu pengalaman Carevia.</p></div>
+            <div><span class="eyebrow">INFORMASI PESANAN</span><strong>Jadwal, profil perawat, dan catatan kunjungan.</strong><p>Buka semuanya dari akun pasien.</p></div>
         </div>
     </section>
 
-    <section class="testimonial-section landing-section" id="testimoni" aria-labelledby="testimonial-title">
+    <section class="care-photo-section landing-section" id="galeri-layanan" aria-labelledby="care-photo-title">
         <div class="section-heading">
             <div>
-                <div class="eyebrow">CERITA KELUARGA</div>
-                <h2 id="testimonial-title">Perawatan yang terasa lebih dekat</h2>
-                <p>Contoh tampilan ulasan. Ganti dengan ulasan pasien yang sudah mendapat izin.</p>
-            </div>
-            <div class="testimonial-controls">
-                <button type="button" data-testimonial-prev aria-label="Ulasan sebelumnya"><?= svgIcon('arrow-left') ?></button>
-                <button type="button" data-testimonial-next aria-label="Ulasan berikutnya"><?= svgIcon('arrow-right') ?></button>
+                <div class="eyebrow">GALERI LAYANAN</div>
+                <h2 id="care-photo-title">Kenali perawatan Carevia</h2>
+                <p>Foto ilustrasi untuk membantu mengenali jenis layanan.</p>
             </div>
         </div>
-        <div class="testimonial-viewport">
-            <div class="testimonial-track" data-testimonial-track>
-                <article class="testimonial-card is-active" data-testimonial>
-                    <div class="testimonial-stars" aria-label="Contoh rating lima dari lima"><?= str_repeat(svgIcon('star'), 5) ?></div>
-                    <blockquote>“Jadwalnya jelas dan keluarga bisa mengetahui catatan setelah kunjungan.”</blockquote>
-                    <div class="testimonial-person"><span class="testimonial-avatar"><?= svgIcon('users-round') ?></span><span><strong>Keluarga pasien</strong><small>Contoh ulasan · Carevia</small></span></div>
-                </article>
-                <article class="testimonial-card" data-testimonial>
-                    <div class="testimonial-stars" aria-label="Contoh rating lima dari lima"><?= str_repeat(svgIcon('star'), 5) ?></div>
-                    <blockquote>“Lebih mudah merencanakan perawatan karena informasi tarif sudah terlihat.”</blockquote>
-                    <div class="testimonial-person"><span class="testimonial-avatar"><?= svgIcon('user-round') ?></span><span><strong>Pengguna layanan</strong><small>Contoh ulasan · Carevia</small></span></div>
-                </article>
-                <article class="testimonial-card" data-testimonial>
-                    <div class="testimonial-stars" aria-label="Contoh rating lima dari lima"><?= str_repeat(svgIcon('star'), 5) ?></div>
-                    <blockquote>“Catatan kunjungan membantu kami mengingat tindakan yang sudah dilakukan.”</blockquote>
-                    <div class="testimonial-person"><span class="testimonial-avatar"><?= svgIcon('hand-heart') ?></span><span><strong>Caregiver keluarga</strong><small>Contoh ulasan · Carevia</small></span></div>
-                </article>
-            </div>
-        </div>
-        <div class="testimonial-dots" role="group" aria-label="Pilih ulasan">
-            <button class="active" type="button" data-testimonial-to="0" aria-label="Ulasan 1" aria-pressed="true"></button>
-            <button type="button" data-testimonial-to="1" aria-label="Ulasan 2" aria-pressed="false"></button>
-            <button type="button" data-testimonial-to="2" aria-label="Ulasan 3" aria-pressed="false"></button>
+        <div class="care-photo-grid">
+            <?php
+            $galleryItems = [
+                ['image' => 'home-check', 'title' => 'Pemeriksaan di rumah', 'description' => 'Pantau kondisi dasar pasien.'],
+                ['image' => 'rehabilitation', 'title' => 'Fisioterapi', 'description' => 'Latihan gerak dengan pendampingan.'],
+                ['image' => 'mother-baby', 'title' => 'Ibu dan bayi', 'description' => 'Dukungan kesehatan untuk keluarga.'],
+                ['image' => 'wound-care', 'title' => 'Perawatan luka', 'description' => 'Perawatan dan balutan luka.'],
+                ['image' => 'lab-check', 'title' => 'Cek laboratorium', 'description' => 'Pemeriksaan sampel untuk pemantauan.'],
+            ];
+            ?>
+            <?php foreach ($galleryItems as $index => $item): ?>
+                <?php $photo = $carePhotos[$item['image']]; ?>
+                <figure class="care-photo-card<?= $index === 0 ? ' care-photo-card-featured' : '' ?>">
+                    <img src="<?= e($photo['src']) ?>" alt="<?= e($photo['alt']) ?>" loading="lazy">
+                    <figcaption>
+                        <span class="care-photo-category"><?= sprintf('%02d', $index + 1) ?> · ILUSTRASI LAYANAN</span>
+                        <strong><?= e($item['title']) ?></strong>
+                        <small><?= e($item['description']) ?></small>
+                        <a href="<?= e($photo['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($photo['credit']) ?></a>
+                    </figcaption>
+                </figure>
+            <?php endforeach; ?>
         </div>
     </section>
 
@@ -385,7 +396,6 @@ $nursePhotos = [
         <div class="faq-intro">
             <div class="eyebrow">FAQ</div>
             <h2 id="faq-title">Ada yang ingin ditanyakan?</h2>
-            <p>Berikut jawaban singkat untuk hal yang sering ditanyakan keluarga.</p>
             <button type="button" class="button button-soft" data-consult-open>Tanya Carevia <?= svgIcon('arrow-right') ?></button>
         </div>
         <div class="faq-list">
@@ -400,7 +410,7 @@ $nursePhotos = [
     <section class="care-strip landing-cta" id="tentang">
         <span class="strip-icon"><?= svgIcon('heart-pulse') ?></span>
         <img class="landing-cta-illustration" src="assets/img/illustrations/wellness-heart.svg" alt="" loading="lazy">
-        <div><strong>Mulai dengan langkah yang terasa lebih ringan.</strong><p>Pilih perawatan yang sesuai untuk keluarga Anda.</p></div>
+        <div><strong>Butuh perawatan di rumah?</strong><p>Pilih layanan dan tentukan jadwal kunjungan.</p></div>
         <button type="button" class="button button-white" data-consult-open>Mulai konsultasi <?= svgIcon('arrow-right') ?></button>
         <button type="button" class="button button-ghost" data-booking-open>Pesan layanan <?= svgIcon('arrow-right') ?></button>
     </section>
