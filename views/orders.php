@@ -42,7 +42,42 @@
             <?php endif; ?>
         </div>
         <?php if ($role==='admin' && $item['status']==='menunggu_konfirmasi'): ?>
-        <form method="post" class="order-action assign-form"><input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>"><input type="hidden" name="action" value="booking.assign"><input type="hidden" name="id_booking" value="<?= (int)$item['id_booking'] ?>"><label class="field compact-field">Pilih perawat<select name="id_perawat" required><option value="">Pilih tenaga kesehatan...</option><?php foreach ($nurses as $nurse): if (!$nurse['status_aktif']) continue; ?><option value="<?= (int)$nurse['id_perawat'] ?>" <?= (int) $nurse['id_perawat'] === (int) ($item['preferensi_perawat_id'] ?? 0) ? 'selected' : '' ?>><?= e($nurse['nama']) ?> · <?= e($nurse['keahlian'] ?? 'Belum ada keahlian') ?></option><?php endforeach; ?></select></label><button class="button button-primary button-sm">Tugaskan perawat <?= svgIcon('arrow-right') ?></button>
+        <?php
+        $nurseAvailability = $bookings->ketersediaanPerawat(
+            (int) $item['id_layanan'],
+            $item['tanggal_kunjungan'],
+            $item['jam_mulai'],
+            $item['jam_selesai']
+        );
+        $hasAvailableNurse = (bool) array_filter(
+            $nurseAvailability,
+            static fn (array $availability): bool => $availability['available']
+        );
+        ?>
+        <form method="post" class="order-action assign-form">
+            <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+            <input type="hidden" name="action" value="booking.assign">
+            <input type="hidden" name="id_booking" value="<?= (int) $item['id_booking'] ?>">
+            <label class="field compact-field">Pilih perawat
+                <select name="id_perawat" required>
+                    <option value="">Pilih tenaga kesehatan...</option>
+                    <?php foreach ($nurses as $nurse): ?>
+                        <?php if (!$nurse['status_aktif']) continue; ?>
+                        <?php
+                        $availability = $nurseAvailability[(int) $nurse['id_perawat']];
+                        $hasSkill = $availability['has_skill'];
+                        $available = $availability['available'];
+                        $preferred = (int) $nurse['id_perawat'] === (int) ($item['preferensi_perawat_id'] ?? 0);
+                        ?>
+                        <option value="<?= (int) $nurse['id_perawat'] ?>" <?= !$available ? 'disabled' : '' ?> <?= $available && $preferred ? 'selected' : '' ?>><?= e($nurse['nama']) ?> · <?= e($nurse['keahlian'] ?? 'Belum ada keahlian') ?><?= !$hasSkill ? ' — keahlian tidak sesuai' : (!$available ? ' — jadwal bentrok' : '') ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <small>Opsi “jadwal bentrok” dan keahlian yang tidak sesuai tidak dapat dipilih.</small>
+            </label>
+            <?php if (!$hasAvailableNurse): ?>
+                <span class="inline-note">Belum ada perawat dengan keahlian dan jadwal yang sesuai untuk waktu ini.</span>
+            <?php endif; ?>
+            <button class="button button-primary button-sm" <?= !$hasAvailableNurse ? 'disabled' : '' ?>>Tugaskan perawat <?= svgIcon('arrow-right') ?></button>
         </form>
         <?php endif; ?>
         <?php if ($role==='pasien' && in_array($item['status'],['menunggu_konfirmasi','dijadwalkan'],true)): ?>

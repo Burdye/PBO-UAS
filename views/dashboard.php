@@ -8,7 +8,7 @@ $next = array_values(array_filter($allBookings, fn($booking) => in_array($bookin
 <section class="dashboard-role-hero dashboard-role-hero-admin">
     <div class="dashboard-role-copy">
         <div class="eyebrow"><?= e(strtoupper(dayLabel(new DateTimeImmutable()))) ?> YANG TERTATA, LAYANAN YANG TERJAGA</div>
-        <h2>Selamat bertugas, <?= e($user->getNama()) ?> <?= svgIcon('sparkles') ?>
+        <h2>Selamat bertugas, <?= e($user->getNama()) ?>
         </h2>
         <p>Ini gambaran layanan homecare hari ini. Semoga aktivitas berjalan lancar.</p>
         <a href="index.php?page=orders" class="button button-white">Lihat pesanan <?= svgIcon('arrow-right') ?></a>
@@ -93,12 +93,12 @@ $next = array_values(array_filter($allBookings, fn($booking) => in_array($bookin
 <section class="dashboard-role-hero dashboard-role-hero-nurse">
     <div class="dashboard-role-copy">
         <div class="eyebrow">RUANG KERJA TENAGA KESEHATAN</div>
-        <h2>Halo, <?= e($user->getNama()) ?> <?= svgIcon('sparkles') ?>
+        <h2>Halo, <?= e($user->getNama()) ?>
         </h2>
         <p>Semua tugas kunjungan dan catatan perawatan Anda ada di satu tempat.</p>
         <a href="index.php?page=orders" class="button button-white">Buka daftar tugas <?= svgIcon('arrow-right') ?></a>
     </div>
-    <div class="dashboard-role-photo"><img src="assets/img/team/healthcare-03.jpg" alt="Foto ilustrasi tenaga kesehatan dengan seragam medis" loading="lazy"><span>FOTO ILUSTRASI</span>
+    <div class="dashboard-role-photo"><img src="assets/img/team/healthcare-03.jpg" alt="Tenaga kesehatan homecare dengan seragam medis" loading="lazy">
     </div>
 </section>
 <section class="metric-grid metric-grid-three">

@@ -562,6 +562,48 @@ final class BookingRepository
         return (int) $overlap->fetchColumn() === 0;
     }
 
+    public function ketersediaanPerawat(
+        int $serviceId,
+        string $date,
+        string $start,
+        string $end
+    ): array {
+        $query = $this->db->prepare(
+            "SELECT
+                n.id_perawat,
+                EXISTS (
+                    SELECT 1
+                    FROM perawat_keahlian pk
+                    WHERE pk.id_perawat = n.id_perawat
+                        AND pk.id_layanan = ?
+                ) AS sesuai_keahlian,
+                EXISTS (
+                    SELECT 1
+                    FROM booking b
+                    WHERE b.id_perawat = n.id_perawat
+                        AND b.tanggal_kunjungan = ?
+                        AND b.status IN ('dijadwalkan', 'berlangsung')
+                        AND b.jam_mulai < ?
+                        AND b.jam_selesai > ?
+                ) AS jadwal_bentrok
+            FROM perawat n
+            WHERE n.status_aktif = 1"
+        );
+        $query->execute([$serviceId, $date, $end, $start]);
+
+        $availability = [];
+        foreach ($query->fetchAll() as $row) {
+            $hasSkill = (bool) $row['sesuai_keahlian'];
+            $hasConflict = (bool) $row['jadwal_bentrok'];
+            $availability[(int) $row['id_perawat']] = [
+                'has_skill' => $hasSkill,
+                'available' => $hasSkill && !$hasConflict,
+            ];
+        }
+
+        return $availability;
+    }
+
     public function ubahStatus(int $id, string $status): void
     {
         $this->db->beginTransaction();

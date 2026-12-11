@@ -7624,3 +7624,30 @@ html.home-document {
         font-size: 10px;
     }
 }
+
+/* Keep icon glyphs standalone instead of placing them in colored tiles. */
+.metric-icon,
+.list-service-icon,
+.service-icon,
+.note-icon,
+.strip-icon,
+.why-caption-icon,
+.step-icon,
+.empty-state > span,
+.detail-fact > span,
+.detail-rule-grid article > span,
+.detail-profile-symbol,
+.detail-related-service > span {
+    border-color: transparent !important;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.why-caption-icon {
+    color: #68448f;
+}
+
+.icon-button:hover {
+    background: transparent;
+}

@@ -109,7 +109,7 @@ function svgIcon(string $name, string $class = ''): string
     $className = trim('icon-svg ' . $class);
 
     return '<svg viewBox="0 0 24 24" class="' . e($className) . '" aria-hidden="true" focusable="false">'
-        . '<use href="assets/img/carevia-icons.svg#' . $name . '"></use>'
+        . '<use href="assets/img/lucide-icons.svg#' . $name . '"></use>'
         . '</svg>';
 }
 
