@@ -509,4 +509,68 @@
         }, { rootMargin: '-35% 0px -55% 0px' });
         sections.forEach(section => observer.observe(section));
     }
+
+    const publicLanding = document.querySelector('.guest-body main.landing');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (publicLanding && window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+        const { gsap, ScrollTrigger } = window;
+        gsap.registerPlugin(ScrollTrigger);
+
+        const heroCopy = publicLanding.querySelector('.hero-copy');
+        const heroArt = publicLanding.querySelector('.hero-art');
+        if (heroCopy && heroArt) {
+            gsap.timeline({ defaults: { duration: 0.7, ease: 'power3.out' } })
+                .from(heroCopy.querySelector('.eyebrow'), { opacity: 0, y: 18 })
+                .from(heroCopy.querySelector('h1'), { opacity: 0, y: 24 }, '-=0.48')
+                .from(heroCopy.querySelector('.hero-description'), { opacity: 0, y: 18 }, '-=0.45')
+                .from(heroCopy.querySelectorAll('.hero-actions .button'), { opacity: 0, y: 16, stagger: 0.1 }, '-=0.42')
+                .from(heroCopy.querySelectorAll('.hero-metrics > div'), { opacity: 0, y: 14, stagger: 0.08 }, '-=0.42')
+                .from(heroArt, { opacity: 0, scale: 0.97, y: 20, duration: 0.9 }, '-=1.05');
+        }
+
+        const revealGroups = [
+            ['#layanan', '.section-heading, .catalog-toolbar, .landing-service-card, .catalog-note'],
+            ['#keunggulan', '.why-heading, .why-point, .why-photo-wrap'],
+            ['#tenaga-medis', '.section-heading, .landing-nurse-card, .empty-team-state, .catalog-note'],
+            ['#cara-kerja', '.section-heading, .step-card, .care-network-note'],
+            ['#galeri-layanan', '.section-heading, .care-photo-card'],
+            ['#faq', '.faq-intro, .faq-list details'],
+            ['#tentang', '.landing-cta > *'],
+        ];
+
+        revealGroups.forEach(([sectionSelector, itemSelector]) => {
+            const section = publicLanding.querySelector(sectionSelector);
+            if (!section) return;
+
+            const items = [...section.querySelectorAll(itemSelector)];
+            if (!items.length) return;
+
+            gsap.from(items, {
+                opacity: 0,
+                y: 26,
+                duration: 0.65,
+                ease: 'power2.out',
+                stagger: 0.08,
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 82%',
+                    once: true,
+                },
+            });
+        });
+
+        if (heroArt) {
+            gsap.to(heroArt, {
+                yPercent: 6,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: publicLanding.querySelector('.hero-section'),
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 0.6,
+                },
+            });
+        }
+    }
 })();

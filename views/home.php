@@ -64,8 +64,8 @@ $nursePhotos = [
 <main class="landing">
     <section class="hero-section" id="beranda" aria-labelledby="hero-title">
         <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> LAYANAN HOMECARE TERPERCAYA</div>
-            <h1 id="hero-title">Perawatan hangat,<br><em>hadir di rumah.</em></h1>
+            <div class="eyebrow"><span class="hero-location-icon"><?= svgIcon('map-pin') ?></span> DENPASAR BALI</div>
+            <h1 id="hero-title">Perawatan hangat,<br><em>Carevia.</em></h1>
             <p class="hero-description">Pesan perawatan di rumah, atur jadwal, dan lihat catatan kunjungan dalam satu tempat.</p>
             <div class="hero-actions">
                 <button class="button button-primary button-lg" type="button" data-booking-open>
@@ -348,15 +348,39 @@ $nursePhotos = [
             </div>
         </div>
         <div class="steps-grid">
-            <article class="step-card"><span class="step-number">01</span><span class="step-icon"><?= svgIcon('briefcase-medical') ?></span><h3>Pilih layanan</h3><p>Lihat jenis perawatan dan tarif dasar.</p></article>
-            <article class="step-card"><span class="step-number">02</span><span class="step-icon"><?= svgIcon('calendar') ?></span><h3>Isi jadwal & lokasi</h3><p>Tentukan waktu dan alamat pasien.</p></article>
-            <article class="step-card"><span class="step-number">03</span><span class="step-icon"><?= svgIcon('home') ?></span><h3>Pesanan ditinjau</h3><p>Admin mengatur perawat yang sesuai.</p></article>
-            <article class="step-card"><span class="step-number">04</span><span class="step-icon"><?= svgIcon('clipboard-heart') ?></span><h3>Buka catatan</h3><p>Lihat catatan tindakan di akun pasien.</p></article>
+            <article class="step-card">
+                <div class="step-card-top"><span class="step-icon"><?= svgIcon('briefcase-medical') ?></span><span class="step-number" aria-hidden="true">01</span></div>
+                <h3>Pilih layanan</h3>
+                <p>Bandingkan jenis perawatan dan tarif dasar yang tersedia.</p>
+            </article>
+            <article class="step-card">
+                <div class="step-card-top"><span class="step-icon"><?= svgIcon('calendar') ?></span><span class="step-number" aria-hidden="true">02</span></div>
+                <h3>Isi jadwal & lokasi</h3>
+                <p>Tentukan waktu kunjungan dan alamat pasien.</p>
+            </article>
+            <article class="step-card">
+                <div class="step-card-top"><span class="step-icon"><?= svgIcon('home') ?></span><span class="step-number" aria-hidden="true">03</span></div>
+                <h3>Pesanan ditinjau</h3>
+                <p>Admin memeriksa kebutuhan lalu mengatur perawat yang sesuai.</p>
+            </article>
+            <article class="step-card">
+                <div class="step-card-top"><span class="step-icon"><?= svgIcon('clipboard-heart') ?></span><span class="step-number" aria-hidden="true">04</span></div>
+                <h3>Buka catatan</h3>
+                <p>Setelah kunjungan, lihat catatan tindakan di akun pasien.</p>
+            </article>
         </div>
-        <div class="care-network-note">
+        <aside class="care-network-note" aria-label="Informasi yang tersedia di akun pasien">
             <img src="assets/img/illustrations/care-network.svg" alt="Ilustrasi pasien, keluarga, dan tenaga kesehatan terhubung" loading="lazy">
-            <div><span class="eyebrow">INFORMASI PESANAN</span><strong>Jadwal, profil perawat, dan catatan kunjungan.</strong><p>Buka semuanya dari akun pasien.</p></div>
-        </div>
+            <div class="care-network-note-content">
+                <span class="eyebrow">SETELAH PEMESANAN</span>
+                <strong>Ikuti kunjungan Anda dari satu akun.</strong>
+                <div class="care-network-tags" aria-label="Informasi yang dapat dilihat">
+                    <span><?= svgIcon('calendar') ?> Jadwal</span>
+                    <span><?= svgIcon('user-round') ?> Profil perawat</span>
+                    <span><?= svgIcon('clipboard-check') ?> Catatan tindakan</span>
+                </div>
+            </div>
+        </aside>
     </section>
 
     <section class="care-photo-section landing-section" id="galeri-layanan" aria-labelledby="care-photo-title">
