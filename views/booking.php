@@ -7,6 +7,29 @@
 <?php else: ?>
 <?php
 $pendingBooking = $_SESSION['pending_booking'] ?? [];
+$earliestBookingStart = (new DateTimeImmutable('now'))->modify('+2 hours +5 minutes');
+$openingTime = '07:00';
+$closingTime = '19:00';
+$earliestHour = $earliestBookingStart->format('H:i');
+if ($earliestHour < $openingTime) {
+    $earliestBookingStart = $earliestBookingStart->setTime(7, 0);
+} elseif ($earliestHour > $closingTime) {
+    $earliestBookingStart = $earliestBookingStart->modify('+1 day')->setTime(7, 0);
+}
+$earliestBookingDate = $earliestBookingStart->format('Y-m-d');
+$earliestBookingTime = $earliestBookingStart->format('H:i');
+$bookingDate = trim((string) ($pendingBooking['tanggal_kunjungan'] ?? ''));
+if ($bookingDate < $earliestBookingDate || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $bookingDate)) {
+    $bookingDate = $earliestBookingDate;
+}
+$minimumTimeForDate = $bookingDate === $earliestBookingDate ? $earliestBookingTime : $openingTime;
+$bookingTime = trim((string) ($pendingBooking['jam_mulai'] ?? ''));
+if (!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/', $bookingTime)
+    || $bookingTime < $minimumTimeForDate
+    || $bookingTime > $closingTime
+) {
+    $bookingTime = $minimumTimeForDate;
+}
 $preselected = (int) (
     $_GET['service']
     ?? $pendingBooking['id_layanan']
@@ -32,7 +55,7 @@ if (!$initial) {
 }
 ?>
 <section class="booking-layout">
-    <form method="post" class="panel booking-form" id="booking-form">
+    <form method="post" class="panel booking-form" id="booking-form" data-booking-time-zone="Asia/Makassar" data-booking-opening="<?= e($openingTime) ?>" data-booking-closing="<?= e($closingTime) ?>">
         <div class="booking-step"><span>01</span>
             <div><strong>Pilih perawatan</strong><small>Biaya dihitung sesuai aturan layanan.</small>
             </div>
@@ -49,7 +72,7 @@ if (!$initial) {
             </select>
             <small>Admin akan mengonfirmasi penugasan sesuai jadwal dan keahlian.</small>
         </label>
-        <div class="form-grid"><label class="field">Tanggal kunjungan<input type="date" name="tanggal_kunjungan" min="<?= e((new DateTimeImmutable('today'))->format('Y-m-d')) ?>" value="<?= e($pendingBooking['tanggal_kunjungan'] ?? '') ?>" required></label><label class="field">Jam mulai<input type="time" name="jam_mulai" min="07:00" max="19:00" value="<?= e($pendingBooking['jam_mulai'] ?? '09:00') ?>" required></label><label class="field">Jumlah <span class="unit-label">unit</span><input type="number" name="jumlah_unit" id="booking-units" min="1" value="<?= (int) ($pendingBooking['jumlah_unit'] ?? 1) ?>" max="12" required></label><label class="field check-field"><span>Opsi layanan tambahan</span><span class="checkline"><input type="checkbox" name="opsi_tambahan" id="booking-extra" value="1" <?= !empty($pendingBooking['opsi_tambahan']) ? 'checked' : '' ?>><span id="option-label">Pilih jika diperlukan</span></span></label><label class="field field-span">Alamat kunjungan<textarea name="alamat_kunjungan" rows="2" required><?= e($pendingBooking['alamat_kunjungan'] ?? ($user instanceof Pasien ? $user->getAlamat() : '')) ?></textarea></label><label class="field field-span">Keluhan atau kebutuhan perawatan<textarea name="keluhan" rows="3" placeholder="Ceritakan secara singkat kebutuhan kunjungan Anda" required><?= e($pendingBooking['keluhan'] ?? '') ?></textarea></label>
+        <div class="form-grid"><label class="field">Tanggal kunjungan<input type="date" name="tanggal_kunjungan" min="<?= e($earliestBookingDate) ?>" value="<?= e($bookingDate) ?>" required></label><label class="field">Jam mulai<input type="time" name="jam_mulai" min="<?= e($minimumTimeForDate) ?>" max="<?= e($closingTime) ?>" value="<?= e($bookingTime) ?>" required><small data-booking-time-hint>Jadwal minimal 2 jam dari sekarang, pukul 07.00–19.00 WITA.</small></label><label class="field">Jumlah <span class="unit-label">unit</span><input type="number" name="jumlah_unit" id="booking-units" min="1" value="<?= (int) ($pendingBooking['jumlah_unit'] ?? 1) ?>" max="12" required></label><label class="field check-field"><span>Opsi layanan tambahan</span><span class="checkline"><input type="checkbox" name="opsi_tambahan" id="booking-extra" value="1" <?= !empty($pendingBooking['opsi_tambahan']) ? 'checked' : '' ?>><span id="option-label">Pilih jika diperlukan</span></span></label><label class="field field-span">Alamat kunjungan<textarea name="alamat_kunjungan" rows="2" required><?= e($pendingBooking['alamat_kunjungan'] ?? ($user instanceof Pasien ? $user->getAlamat() : '')) ?></textarea></label><label class="field field-span">Keluhan atau kebutuhan perawatan<textarea name="keluhan" rows="3" placeholder="Ceritakan secara singkat kebutuhan kunjungan Anda" required><?= e($pendingBooking['keluhan'] ?? '') ?></textarea></label>
         </div>
         <div class="privacy-note"><?= svgIcon('shield-heart') ?><span><strong>Informasi Anda dijaga.</strong> Data kesehatan hanya dapat dilihat oleh Anda, admin, dan perawat yang ditugaskan.</span>
         </div>

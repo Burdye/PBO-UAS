@@ -19,7 +19,7 @@
 </section>
 <?php endif; ?>
 <div class="service-grid app-service-grid"><?php foreach ($servicesList as $service): ?>
-    <article class="service-card service-card-full"><img class="service-photo service-photo-app" src="<?= e(serviceImage($service->getJenis())) ?>" alt="Ilustrasi <?= e(strtolower($service->getNama())) ?>" loading="lazy">
+    <article class="service-card service-card-full"><img class="service-photo service-photo-app" src="<?= e(serviceImage($service->getJenis())) ?>" alt="Foto <?= e(strtolower($service->getNama())) ?>" loading="lazy">
         <div class="service-card-top">
             <div class="service-icon service-icon-<?= e($service->getJenis()) ?>"><?= serviceIcon($service->getJenis()) ?>
             </div>

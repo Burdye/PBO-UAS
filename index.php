@@ -192,7 +192,22 @@ try {
         switch ($action) {
             case 'booking.create':
                 requireRole($user, 'pasien');
-                $user->buatBooking($_POST, $bookings);
+                try {
+                    $user->buatBooking($_POST, $bookings);
+                } catch (InvalidArgumentException $error) {
+                    $_SESSION['pending_booking'] = [
+                        'id_layanan' => (int) ($_POST['id_layanan'] ?? 0),
+                        'tanggal_kunjungan' => trim((string) ($_POST['tanggal_kunjungan'] ?? '')),
+                        'jam_mulai' => trim((string) ($_POST['jam_mulai'] ?? '')),
+                        'jumlah_unit' => (int) ($_POST['jumlah_unit'] ?? 1),
+                        'preferensi_perawat_id' => (int) ($_POST['preferensi_perawat_id'] ?? 0) ?: null,
+                        'alamat_kunjungan' => trim((string) ($_POST['alamat_kunjungan'] ?? '')),
+                        'keluhan' => trim((string) ($_POST['keluhan'] ?? '')),
+                        'opsi_tambahan' => ($_POST['opsi_tambahan'] ?? '') === '1' ? '1' : '',
+                    ];
+                    flash('error', $error->getMessage());
+                    go('booking');
+                }
                 unset($_SESSION['pending_booking']);
                 flash(
                     'success',

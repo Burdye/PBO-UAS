@@ -13,7 +13,7 @@ $next = array_values(array_filter($allBookings, fn($booking) => in_array($bookin
             <!-- <p>Pantau pesanan, kunjungan, dan pembayaran yang perlu ditangani hari ini.</p> -->
             <a href="index.php?page=orders" class="text-link">Buka daftar pesanan <?= svgIcon('arrow-right') ?></a>
         </div>
-        <div class="dashboard-role-photo"><img src="assets/img/team/healthcare-02.jpg" alt="Foto ilustrasi dokter untuk dashboard admin" loading="lazy"><span>FOTO ILUSTRASI</span>
+        <div class="dashboard-role-photo"><img src="assets/img/team/dokter-03-pria-kacamata.png" alt="Dokter Carevia" loading="lazy"><span>FOTO TENAGA KESEHATAN</span>
         </div>
     </section>
     <section class="metric-grid metric-grid-four admin-dashboard-metrics">
@@ -92,7 +92,7 @@ $next = array_values(array_filter($allBookings, fn($booking) => in_array($bookin
             <p>Semua tugas kunjungan dan catatan perawatan Anda ada di satu tempat.</p>
             <a href="index.php?page=orders" class="button button-white">Buka daftar tugas <?= svgIcon('arrow-right') ?></a>
         </div>
-        <div class="dashboard-role-photo"><img src="assets/img/team/healthcare-03.jpg" alt="Tenaga kesehatan homecare dengan seragam medis" loading="lazy">
+        <div class="dashboard-role-photo"><img src="assets/img/team/dokter-02-wanita-hijab.png" alt="Dokter Carevia" loading="lazy">
         </div>
     </section>
     <section class="metric-grid metric-grid-three">
@@ -144,7 +144,7 @@ $next = array_values(array_filter($allBookings, fn($booking) => in_array($bookin
             <p>Semoga hari ini terasa lebih ringan. Kami siap membantu perawatan Anda di rumah.</p>
             <a href="index.php?page=booking" class="button button-white">Jadwalkan kunjungan <?= svgIcon('arrow-right') ?></a>
         </div>
-        <div class="patient-hero-image"><img src="assets/img/team/healthcare-05.jpg" alt="Foto ilustrasi tenaga kesehatan homecare" fetchpriority="high"><span class="patient-hero-photo-note">FOTO ILUSTRASI</span>
+        <div class="patient-hero-image"><img src="assets/img/team/dokter-06-wanita-hijab.png" alt="Tenaga kesehatan Carevia" fetchpriority="high"><span class="patient-hero-photo-note">FOTO TENAGA KESEHATAN</span>
         </div>
     </section>
     <section class="metric-grid metric-grid-three patient-metrics">

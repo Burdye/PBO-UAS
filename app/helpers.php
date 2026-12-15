@@ -130,14 +130,14 @@ function serviceIcon(string $type): string
 function serviceImage(string $type): string
 {
     $photos = [
-        'perawatan_luka' => 'healthcare-03.jpg',
-        'fisioterapi' => 'healthcare-04.jpg',
-        'pendampingan_lansia' => 'healthcare-05.jpg',
-        'pemeriksaan_rutin' => 'healthcare-02.jpg',
-        'ibu_bayi' => 'healthcare-01.jpg',
+        'perawatan_luka' => 'homecare-04-perawatan-pasien-tirah-baring.png',
+        'fisioterapi' => 'homecare-05-pendampingan-lansia.png',
+        'pendampingan_lansia' => 'homecare-02-perawatan-lansia.png',
+        'pemeriksaan_rutin' => 'homecare-01-pemeriksaan-pasien.png',
+        'ibu_bayi' => 'homecare-03-pemeriksaan-anak.png',
     ];
 
-    return 'assets/img/team/' . ($photos[$type] ?? 'healthcare-05.jpg');
+    return 'assets/img/homecare/' . ($photos[$type] ?? 'homecare-05-pendampingan-lansia.png');
 }
 
 function formatDate(string $date): string

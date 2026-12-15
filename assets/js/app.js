@@ -219,7 +219,7 @@
             }
 
             const image = modal.querySelector('[data-detail-image]');
-            image.src = button.dataset.detailImage || 'assets/img/team/healthcare-05.jpg';
+            image.src = button.dataset.detailImage || 'assets/img/team/dokter-01-pria.png';
             image.alt = isNurse
                 ? `Foto tenaga kesehatan ${button.dataset.detailTitle || 'Carevia'}`
                 : `Ilustrasi layanan ${button.dataset.detailTitle || 'Carevia'}`;
@@ -419,6 +419,55 @@
 
     const bookingForm = document.querySelector('#booking-form');
     if (bookingForm) {
+        const visitDate = bookingForm.querySelector('[name="tanggal_kunjungan"]');
+        const startTime = bookingForm.querySelector('[name="jam_mulai"]');
+        const timeZone = bookingForm.dataset.bookingTimeZone || 'Asia/Makassar';
+        const openingTime = bookingForm.dataset.bookingOpening || '07:00';
+        const closingTime = bookingForm.dataset.bookingClosing || '19:00';
+        const localPartsAtMakassar = date => Object.fromEntries(
+            new Intl.DateTimeFormat('en-GB', {
+                timeZone,
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                hourCycle: 'h23',
+            }).formatToParts(date)
+                .filter(part => part.type !== 'literal')
+                .map(part => [part.type, part.value])
+        );
+        const nextAvailableVisitSlot = () => {
+            const parts = localPartsAtMakassar(new Date(Date.now() + 2 * 60 * 60 * 1000 + 5 * 60 * 1000));
+            const date = `${parts.year}-${parts.month}-${parts.day}`;
+            let time = `${parts.hour}:${parts.minute}`;
+
+            if (time < openingTime) time = openingTime;
+            if (time > closingTime) {
+                const tomorrow = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day) + 1));
+                const tomorrowParts = localPartsAtMakassar(tomorrow);
+                return { date: `${tomorrowParts.year}-${tomorrowParts.month}-${tomorrowParts.day}`, time: openingTime };
+            }
+
+            return { date, time };
+        };
+        const updateVisitTimeLimits = () => {
+            const earliest = nextAvailableVisitSlot();
+            visitDate.min = earliest.date;
+            if (!visitDate.value || visitDate.value < earliest.date) visitDate.value = earliest.date;
+
+            const minTime = visitDate.value === earliest.date ? earliest.time : openingTime;
+            startTime.min = minTime;
+            startTime.max = closingTime;
+            if (!startTime.value || startTime.value < minTime || startTime.value > closingTime) {
+                startTime.value = minTime;
+            }
+        };
+        visitDate.addEventListener('change', updateVisitTimeLimits);
+        startTime.addEventListener('focus', updateVisitTimeLimits);
+        updateVisitTimeLimits();
+        window.setInterval(updateVisitTimeLimits, 60 * 1000);
+
         const service = bookingForm.querySelector('#booking-service');
         const nurse = bookingForm.querySelector('#booking-nurse');
         const units = bookingForm.querySelector('#booking-units');

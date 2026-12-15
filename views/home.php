@@ -1,46 +1,36 @@
 <?php
 $carePhotos = [
     'home-check' => [
-        'src' => 'https://images.pexels.com/photos/7446763/pexels-photo-7446763.jpeg?auto=compress&cs=tinysrgb&w=1600',
-        'alt' => 'Tenaga kesehatan memeriksa tekanan darah pasien lansia di rumah',
-        'credit' => 'Gustavo Fring / Pexels',
-        'source' => 'https://www.pexels.com/photo/a-man-checking-the-elderly-woman-s-blood-pressure-using-sphygmomanometer-7446763/',
+        'src' => 'assets/img/homecare/homecare-01-pemeriksaan-pasien.png',
+        'alt' => 'Dokter memeriksa kondisi pasien lansia di rumah',
     ],
     'resting-patient' => [
-        'src' => 'https://images.pexels.com/photos/6753271/pexels-photo-6753271.jpeg?auto=compress&cs=tinysrgb&w=1600',
-        'alt' => 'Pasien beristirahat saat tekanan darahnya diperiksa di rumah',
-        'credit' => 'Pavel Danilyuk / Pexels',
-        'source' => 'https://www.pexels.com/photo/photo-of-a-sick-woman-6753271/',
+        'src' => 'assets/img/homecare/homecare-04-perawatan-pasien-tirah-baring.png',
+        'alt' => 'Tenaga kesehatan merawat pasien yang beristirahat di tempat tidur',
     ],
     'home-visit' => [
-        'src' => 'https://images.pexels.com/photos/6753336/pexels-photo-6753336.jpeg?auto=compress&cs=tinysrgb&w=1600',
-        'alt' => 'Tenaga kesehatan mendampingi pasien saat kunjungan rumah',
-        'credit' => 'Pavel Danilyuk / Pexels',
-        'source' => 'https://www.pexels.com/photo/people-looking-at-a-sick-woman-by-the-door-6753336/',
+        'src' => 'assets/img/homecare/homecare-02-perawatan-lansia.png',
+        'alt' => 'Dokter memeriksa tekanan darah seorang lansia di rumah',
     ],
     'rehabilitation' => [
-        'src' => 'https://images.pexels.com/photos/7551611/pexels-photo-7551611.jpeg?auto=compress&cs=tinysrgb&w=1600',
-        'alt' => 'Pendamping membantu lansia melakukan latihan gerak',
-        'credit' => 'Kampus Production / Pexels',
-        'source' => 'https://www.pexels.com/photo/a-man-doing-an-exercise-7551611/',
+        'src' => 'assets/img/homecare/homecare-05-pendampingan-lansia.png',
+        'alt' => 'Dokter mendampingi lansia berjalan dengan alat bantu',
     ],
     'mother-baby' => [
-        'src' => 'https://images.pexels.com/photos/19550890/pexels-photo-19550890.jpeg?auto=compress&cs=tinysrgb&w=1600',
-        'alt' => 'Dokter mengunjungi keluarga dan bayi di rumah',
-        'credit' => 'Jonathan Borba / Pexels',
-        'source' => 'https://www.pexels.com/photo/a-woman-is-holding-a-baby-while-another-woman-is-holding-a-baby-19550890/',
+        'src' => 'assets/img/homecare/homecare-06-vaksinasi-anak.png',
+        'alt' => 'Dokter memberikan vaksin kepada anak di rumah',
     ],
     'wound-care' => [
-        'src' => 'https://images.pexels.com/photos/5721555/pexels-photo-5721555.jpeg?auto=compress&cs=tinysrgb&w=1600',
-        'alt' => 'Tenaga kesehatan membalut tangan pasien dengan kasa',
-        'credit' => 'cottonbro studio / Pexels',
-        'source' => 'https://www.pexels.com/photo/a-person-getting-his-hand-bandaged-5721555/',
+        'src' => 'assets/img/homecare/homecare-04-perawatan-pasien-tirah-baring.png',
+        'alt' => 'Tenaga kesehatan merawat pasien yang beristirahat di tempat tidur',
     ],
     'lab-check' => [
-        'src' => 'https://images.pexels.com/photos/6285378/pexels-photo-6285378.jpeg?auto=compress&cs=tinysrgb&w=1600',
-        'alt' => 'Perawat mengambil sampel darah pasien untuk pemeriksaan',
-        'credit' => 'Gustavo Fring / Pexels',
-        'source' => 'https://www.pexels.com/photo/nurse-testing-patient-6285378/',
+        'src' => 'assets/img/homecare/homecare-01-pemeriksaan-pasien.png',
+        'alt' => 'Dokter melakukan pemeriksaan kesehatan pasien di rumah',
+    ],
+    'child-check' => [
+        'src' => 'assets/img/homecare/homecare-03-pemeriksaan-anak.png',
+        'alt' => 'Dokter memeriksa kesehatan anak di rumah',
     ],
 ];
 $servicePhotos = [
@@ -55,10 +45,12 @@ $activeNurses = array_values(array_filter(
     static fn (array $nurse): bool => (bool) $nurse['status_aktif']
 ));
 $nursePhotos = [
-    'healthcare-01.jpg',
-    'healthcare-03.jpg',
-    'healthcare-04.jpg',
-    'healthcare-05.jpg',
+    'dokter-01-pria.png',
+    'dokter-02-wanita-hijab.png',
+    'dokter-03-pria-kacamata.png',
+    'dokter-04-wanita.png',
+    'dokter-05-pria-kacamata.png',
+    'dokter-06-wanita-hijab.png',
 ];
 ?>
 <main class="landing">
@@ -86,15 +78,15 @@ $nursePhotos = [
             <div class="photo-slides" aria-live="polite">
                 <figure class="photo-slide is-active" data-slide aria-hidden="false">
                     <img src="<?= e($carePhotos['home-visit']['src']) ?>" alt="<?= e($carePhotos['home-visit']['alt']) ?>" fetchpriority="high">
-                    <figcaption>Kunjungan perawatan di rumah<small><a href="<?= e($carePhotos['home-visit']['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($carePhotos['home-visit']['credit']) ?></a></small></figcaption>
+                    <figcaption>Perawatan lansia di rumah</figcaption>
                 </figure>
                 <figure class="photo-slide" data-slide aria-hidden="true">
                     <img src="<?= e($carePhotos['resting-patient']['src']) ?>" alt="<?= e($carePhotos['resting-patient']['alt']) ?>" loading="lazy">
-                    <figcaption>Perawatan sesuai kondisi pasien<small><a href="<?= e($carePhotos['resting-patient']['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($carePhotos['resting-patient']['credit']) ?></a></small></figcaption>
+                    <figcaption>Perawatan pasien tirah baring</figcaption>
                 </figure>
                 <figure class="photo-slide" data-slide aria-hidden="true">
                     <img src="<?= e($carePhotos['mother-baby']['src']) ?>" alt="<?= e($carePhotos['mother-baby']['alt']) ?>" loading="lazy">
-                    <figcaption>Dukungan kesehatan ibu dan bayi<small><a href="<?= e($carePhotos['mother-baby']['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($carePhotos['mother-baby']['credit']) ?></a></small></figcaption>
+                    <figcaption>Pemeriksaan dan vaksinasi anak</figcaption>
                 </figure>
             </div>
             <div class="photo-shade"></div>
@@ -225,10 +217,10 @@ $nursePhotos = [
 
                 <figure class="why-photo-wrap">
                     <img src="<?= e($carePhotos['home-visit']['src']) ?>" alt="<?= e($carePhotos['home-visit']['alt']) ?>" loading="lazy">
-                    <span class="why-photo-tag"><?= svgIcon('cross') ?> ILUSTRASI HOMECARE</span>
+                    <span class="why-photo-tag"><?= svgIcon('cross') ?> FOTO LAYANAN</span>
                     <figcaption class="why-photo-caption">
                         <span class="why-caption-icon"><?= svgIcon('heart') ?></span>
-                        <span><strong>Kunjungan perawatan di rumah</strong><small><a href="<?= e($carePhotos['home-visit']['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($carePhotos['home-visit']['credit']) ?></a></small></span>
+                        <span><strong>Pemeriksaan lansia di rumah</strong></span>
                     </figcaption>
                 </figure>
 
@@ -288,7 +280,7 @@ $nursePhotos = [
                         data-nurse-card
                         data-search="<?= e(strtolower($nurse['nama'] . ' ' . ($nurse['keahlian'] ?? ''))) ?>"
                     >
-                        <img src="assets/img/team/<?= e($photo) ?>" alt="Foto ilustrasi perawat <?= e($nurse['nama']) ?>" loading="lazy">
+                        <img src="assets/img/team/<?= e($photo) ?>" alt="Foto tenaga kesehatan <?= e($nurse['nama']) ?>" loading="lazy">
                         <span class="nurse-availability"><i></i> Aktif di Carevia</span>
                         <div class="team-card-info">
                             <span>TENAGA KESEHATAN</span>
@@ -394,11 +386,11 @@ $nursePhotos = [
         <div class="care-photo-grid">
             <?php
             $galleryItems = [
-                ['image' => 'home-check', 'title' => 'Pemeriksaan di rumah', 'description' => 'Pantau kondisi dasar pasien.'],
-                ['image' => 'rehabilitation', 'title' => 'Fisioterapi', 'description' => 'Latihan gerak dengan pendampingan.'],
-                ['image' => 'mother-baby', 'title' => 'Ibu dan bayi', 'description' => 'Dukungan kesehatan untuk keluarga.'],
-                ['image' => 'wound-care', 'title' => 'Perawatan luka', 'description' => 'Perawatan dan balutan luka.'],
-                ['image' => 'lab-check', 'title' => 'Cek laboratorium', 'description' => 'Pemeriksaan sampel untuk pemantauan.'],
+                ['image' => 'home-check', 'title' => 'Pemeriksaan pasien', 'description' => 'Pemeriksaan kondisi kesehatan di rumah.'],
+                ['image' => 'home-visit', 'title' => 'Perawatan lansia', 'description' => 'Pemeriksaan tekanan darah lansia.'],
+                ['image' => 'child-check', 'title' => 'Pemeriksaan anak', 'description' => 'Pemeriksaan anak dengan pendampingan dokter.'],
+                ['image' => 'resting-patient', 'title' => 'Perawatan tirah baring', 'description' => 'Perawatan bagi pasien yang perlu beristirahat.'],
+                ['image' => 'rehabilitation', 'title' => 'Pendampingan lansia', 'description' => 'Bantuan mobilitas dan aktivitas harian.'],
             ];
             ?>
             <?php foreach ($galleryItems as $index => $item): ?>
@@ -406,10 +398,9 @@ $nursePhotos = [
                 <figure class="care-photo-card<?= $index === 0 ? ' care-photo-card-featured' : '' ?>">
                     <img src="<?= e($photo['src']) ?>" alt="<?= e($photo['alt']) ?>" loading="lazy">
                     <figcaption>
-                        <span class="care-photo-category"><?= sprintf('%02d', $index + 1) ?> · ILUSTRASI LAYANAN</span>
+                        <span class="care-photo-category"><?= sprintf('%02d', $index + 1) ?> · FOTO LAYANAN</span>
                         <strong><?= e($item['title']) ?></strong>
                         <small><?= e($item['description']) ?></small>
-                        <a href="<?= e($photo['source']) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= e($photo['credit']) ?></a>
                     </figcaption>
                 </figure>
             <?php endforeach; ?>
@@ -485,7 +476,7 @@ $nursePhotos = [
         <div><span class="eyebrow" data-detail-type-label>INFORMASI CAREVIA</span><h2 id="detail-modal-title" data-detail-title>Detail layanan</h2></div>
         <button type="button" class="modal-close" data-modal-close aria-label="Tutup"><?= svgIcon('x') ?></button>
     </div>
-    <img class="detail-modal-image" data-detail-image src="assets/img/team/healthcare-05.jpg" alt="Foto tenaga kesehatan Carevia">
+    <img class="detail-modal-image" data-detail-image src="assets/img/team/dokter-01-pria.png" alt="Foto tenaga kesehatan Carevia">
     <p class="modal-lead detail-modal-description" data-detail-description></p>
 
     <section class="detail-service-panel" data-detail-service-panel aria-label="Informasi layanan">
