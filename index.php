@@ -7,11 +7,20 @@ session_set_cookie_params([
     'secure' => !empty($_SERVER['HTTPS']),
     'samesite' => 'Lax',
 ]);
-session_start();
 
 require __DIR__ . '/app/Domain.php';
 require __DIR__ . '/app/Repositories.php';
 require __DIR__ . '/app/helpers.php';
+
+// Vercel instances share no disk, so sessions must live in MySQL there.
+if (getenv('VERCEL')) {
+    try {
+        session_set_save_handler(new DbSessionHandler(Database::getConnection()), true);
+    } catch (Throwable) {
+        // DB down: fall back to file sessions; the main try below reports the outage.
+    }
+}
+session_start();
 
 $appReady = false;
 
@@ -36,7 +45,7 @@ try {
         requireRole($user, 'admin');
         $booking = $bookings->cari((int) ($_GET['id'] ?? 0));
         $filename = $booking['bukti_bayar'] ?? '';
-        $path = __DIR__ . '/storage/payments/' . basename($filename);
+        $path = paymentStorageDir() . '/' . basename($filename);
 
         if (!$filename || !is_file($path)) {
             http_response_code(404);

@@ -115,3 +115,10 @@ CREATE TABLE IF NOT EXISTS ulasan (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_ulasan_booking FOREIGN KEY (id_booking) REFERENCES booking(id_booking) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS sessions (
+    id VARCHAR(128) NOT NULL PRIMARY KEY,
+    data MEDIUMTEXT NOT NULL,
+    updated_at INT UNSIGNED NOT NULL,
+    INDEX idx_sessions_updated (updated_at)
+) ENGINE=InnoDB;
