@@ -27,6 +27,8 @@ final class Database
                     ? [(defined('Pdo\\Mysql::ATTR_SSL_CA') ? Pdo\Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => getenv('DB_SSL_CA')]
                     : [])
             );
+            // TiDB tidak mengenali functional dependency seperti MySQL, jadi longgarkan ONLY_FULL_GROUP_BY.
+            self::$connection->exec("SET SESSION sql_mode = REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', '')");
         }
         return self::$connection;
     }
