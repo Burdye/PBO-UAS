@@ -208,7 +208,7 @@ function uploadedEvidence(array $file): ?string
         throw new InvalidArgumentException('Bukti harus berupa JPG, PNG, atau PDF.');
     }
 
-    $directory = __DIR__ . '/../storage/payments';
+    $directory = paymentStorageDir();
     if (!is_dir($directory)
         && !mkdir($directory, 0750, true)
         && !is_dir($directory)
@@ -224,4 +224,47 @@ function uploadedEvidence(array $file): ?string
     }
 
     return $filename;
+}
+
+function paymentStorageDir(): string
+{
+    // shortcut: on Vercel /tmp is per-instance and wiped, so proofs can vanish; move to Blob/S3 if payments matter.
+    return getenv('VERCEL')
+        ? sys_get_temp_dir() . '/payments'
+        : __DIR__ . '/../storage/payments';
+}
+
+final class DbSessionHandler implements SessionHandlerInterface
+{
+    public function __construct(private PDO $db) {}
+
+    public function open(string $path, string $name): bool { return true; }
+
+    public function close(): bool { return true; }
+
+    public function read(string $id): string|false
+    {
+        $stmt = $this->db->prepare('SELECT data FROM sessions WHERE id = ?');
+        $stmt->execute([$id]);
+        return (string) ($stmt->fetchColumn() ?: '');
+    }
+
+    public function write(string $id, string $data): bool
+    {
+        return $this->db->prepare(
+            'REPLACE INTO sessions (id, data, updated_at) VALUES (?, ?, ?)'
+        )->execute([$id, $data, time()]);
+    }
+
+    public function destroy(string $id): bool
+    {
+        return $this->db->prepare('DELETE FROM sessions WHERE id = ?')->execute([$id]);
+    }
+
+    public function gc(int $max_lifetime): int|false
+    {
+        $stmt = $this->db->prepare('DELETE FROM sessions WHERE updated_at < ?');
+        $stmt->execute([time() - $max_lifetime]);
+        return $stmt->rowCount();
+    }
 }
