@@ -1,3 +1,5 @@
 /storage/payments/*
 !/storage/payments/.htaccess
 !/storage/payments/index.html
+.vercel
+.env*
