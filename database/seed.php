@@ -8,7 +8,8 @@ if (PHP_SAPI !== 'cli') {
 
 $config = require __DIR__ . '/../config/database.php';
 $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=%s', $config['host'], $config['port'], $config['database'], $config['charset']);
-$pdo = new PDO($dsn, $config['username'], $config['password'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$pdo = new PDO($dsn, $config['username'], $config['password'], [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+    + (getenv('DB_SSL_CA') ? [PDO::MYSQL_ATTR_SSL_CA => getenv('DB_SSL_CA')] : []));
 
 $typeIndex = $pdo->prepare(
     'SELECT COUNT(*) FROM information_schema.statistics
