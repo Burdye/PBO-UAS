@@ -484,6 +484,7 @@ try {
 
     require __DIR__ . '/views/layout.php';
 } catch (Throwable $error) {
+    error_log((string) $error);
     $duplicate = $error instanceof PDOException
         && (
             $error->getCode() === '23000'
