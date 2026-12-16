@@ -12,6 +12,11 @@ require __DIR__ . '/app/Domain.php';
 require __DIR__ . '/app/Repositories.php';
 require __DIR__ . '/app/helpers.php';
 
+// Jangan tampilkan warning/path server ke pengunjung di production.
+if (getenv('VERCEL')) {
+    ini_set('display_errors', '0');
+}
+
 // Vercel instances share no disk, so sessions must live in MySQL there.
 if (getenv('VERCEL')) {
     try {

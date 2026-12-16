@@ -24,7 +24,7 @@ final class Database
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                     PDO::ATTR_EMULATE_PREPARES => false,
                 ] + (getenv('DB_SSL_CA')
-                    ? [PDO::MYSQL_ATTR_SSL_CA => getenv('DB_SSL_CA')]
+                    ? [(defined('Pdo\\Mysql::ATTR_SSL_CA') ? Pdo\Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => getenv('DB_SSL_CA')]
                     : [])
             );
         }
